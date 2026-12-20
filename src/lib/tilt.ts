@@ -1,11 +1,11 @@
 /**
  * Micro-tilt for `.tilt` cards. One delegated listener for the whole page eases each card toward
- * a small 3D lean (at most 1.75deg) and a 2px lift while a mouse or pen is over it, then eases it
+ * a small 3D lean (at most 1.5deg) and a 2px lift while a mouse or pen is over it, then eases it
  * back and clears the transform entirely, so text is never left on a composited layer at rest.
  * It sets no will-change, so the browser can redraw text sharply once the lean settles.
  * Off for touch, coarse pointers and anyone who prefers reduced motion.
  */
-const MAX_DEG = 1.75
+const MAX_DEG = 1.5
 const LIFT_PX = 2
 const EASE = 0.14
 
