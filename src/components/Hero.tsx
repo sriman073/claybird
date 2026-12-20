@@ -70,7 +70,7 @@ export function Hero({ onOpen }: { onOpen: (id: SheetId) => void }) {
       onFocusCapture={() => setHovering(true)}
       onBlurCapture={() => setHovering(false)}
     >
-      <Threads className="-z-10 [mask-composite:intersect] [mask-image:linear-gradient(to_right,rgba(0,0,0,0.28),black_58%),linear-gradient(to_bottom,black_78%,transparent)]" />
+      <Threads className="-z-10 [mask-composite:intersect] [mask-image:linear-gradient(to_right,rgba(0,0,0,0.5),rgba(0,0,0,0.62)_40%,black_62%),linear-gradient(to_bottom,transparent,black_10%,black_82%,transparent)]" />
       <div className="mx-auto grid w-[min(1200px,calc(100%-32px))] items-center gap-14 pt-14 pb-20 md:w-[min(1200px,calc(100%-48px))] lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-24 lg:pb-28">
         <div className="min-w-0">
           <motion.p

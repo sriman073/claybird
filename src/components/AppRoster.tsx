@@ -30,7 +30,7 @@ export function AppRoster({ onOpen }: { onOpen: (id: SheetId) => void }) {
         <li
           key={app.id}
           data-tone={app.tone === 'clay' ? 'clay' : undefined}
-          className="glass lumen group flex flex-col rounded-[20px] border border-hairline p-5 transition-colors duration-200 hover:border-hairline-strong"
+          className="glass lumen tilt group flex flex-col rounded-[20px] border border-hairline p-5"
         >
           <div className="flex items-start justify-between gap-3">
             <AppBadge app={app} />

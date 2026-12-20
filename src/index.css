@@ -246,19 +246,19 @@ body {
 
 /* Hero threads: hairline strands in an S-curve, with a few slow light pulses. */
 .threads {
-  --thread-opacity: 0.62;
-  --pulse-opacity: 0.9;
+  --thread-opacity: 0.55;
+  --pulse-opacity: 0.85;
 }
 .dark .threads {
-  --thread-opacity: 0.78;
-  --pulse-opacity: 1;
+  --thread-opacity: 0.62;
+  --pulse-opacity: 0.9;
 }
 .threads .strand {
   opacity: var(--thread-opacity);
 }
 .threads .pulse {
   opacity: var(--pulse-opacity);
-  stroke-dasharray: 70 930;
+  stroke-dasharray: 90 910;
   animation: thread-pulse 9s linear infinite;
 }
 @keyframes thread-pulse {
@@ -321,11 +321,6 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-@property --lumen {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
-}
 @layer components {
 /* Frosted glass surface: translucent card colour, a light blur, a specular top edge, layered lift. */
 .glass {
@@ -344,93 +339,92 @@ body {
     0 18px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
-/* Light leak. At rest a calm wash hugs the top corner. On hover it blooms inward, a soft sheen
-   follows the pointer and the 1px edge nearest the pointer catches the light. main.tsx writes
-   --px/--py on pointer move with no React render; keyboard focus gets a centred bloom. */
+/* Resting wash: a calm tint hugs the top corner and never changes on hover, so cards carry no
+   coloured glow. Clay cards take the warm tone. */
 .lumen {
-  --mx: var(--px, 88%);
-  --my: var(--py, 0%);
   --wash-a: 110 95 242;
   --wash-b: 140 147 245;
   --wash-c: 63 184 236;
-  --edge-rgb: 140 147 245;
-  --wash: 0.13;
-  --sheen: 0.18;
-  --edge-alpha: 0.9;
+  --wash: 0.11;
   position: relative;
   isolation: isolate;
-  transition: --lumen 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lumen[data-tone='clay'] {
   --wash-a: 240 138 93;
   --wash-b: 245 168 120;
   --wash-c: 227 160 60;
-  --edge-rgb: 240 138 93;
 }
 .dark .lumen {
-  --wash: 0.2;
-  --sheen: 0.11;
-  --edge-alpha: 0.75;
-  --edge-rgb: 174 164 255;
+  --wash: 0.16;
 }
-.dark .lumen[data-tone='clay'] {
-  --edge-rgb: 255 165 133;
-}
-.lumen:hover,
-.lumen:focus-within {
-  --lumen: 1;
-}
-.lumen:focus-within:not(:hover) {
-  --mx: 50%;
-  --my: 45%;
-}
-.lumen::before,
-.lumen::after {
+.lumen::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-}
-.lumen::before {
   background:
     radial-gradient(
-      calc(240px + var(--lumen) * 90px) circle at var(--mx) var(--my),
-      rgb(var(--wash-b) / calc(var(--lumen) * var(--sheen))),
-      rgb(255 255 255 / calc(var(--lumen) * var(--sheen) * 0.35)) 35%,
-      transparent 70%
-    ),
-    radial-gradient(
-      calc(70% + var(--lumen) * 55%) calc(60% + var(--lumen) * 50%) at 100% 0%,
-      rgb(var(--wash-a) / calc(var(--wash) * (1 + var(--lumen) * 0.7))),
-      rgb(var(--wash-b) / calc(var(--wash) * 0.55 * (1 + var(--lumen)))) 42%,
+      70% 60% at 100% 0%,
+      rgb(var(--wash-a) / var(--wash)),
+      rgb(var(--wash-b) / calc(var(--wash) * 0.55)) 42%,
       transparent 78%
     ),
-    radial-gradient(
-      70% 60% at 0% 100%,
-      rgb(var(--wash-c) / calc(var(--wash) * 0.45 * (1 + var(--lumen)))),
-      transparent 70%
-    );
+    radial-gradient(70% 60% at 0% 100%, rgb(var(--wash-c) / calc(var(--wash) * 0.45)), transparent 70%);
 }
-.lumen::after {
-  padding: 1px;
-  background: radial-gradient(
-    200px circle at var(--mx) var(--my),
-    rgb(var(--edge-rgb) / calc(var(--lumen) * var(--edge-alpha))),
-    transparent 70%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
+
+/* Tactile card. On hover it lifts 2px under a deeper, softer neutral shadow, its border firms up
+   and a thin silver catchlight sweeps along the top edge. main.tsx adds a small 3D tilt for a
+   fine pointer and clears the transform on leave so text stays crisp at rest. */
+.tilt {
+  --catch: rgba(255, 255, 255, 0.95);
+  transition:
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+.dark .tilt {
+  --catch: rgba(226, 232, 240, 0.55);
+}
+.tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--catch), transparent) no-repeat;
+  background-size: 45% 1px;
+  background-position: -60% 0;
+  opacity: 0;
+  transition:
+    background-position 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tilt:hover {
+    border-color: var(--hairline-strong);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 2px 4px rgba(15, 18, 28, 0.06),
+      0 24px 48px -22px rgba(15, 18, 28, 0.32);
+  }
+  .dark .tilt:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 2px 4px rgba(0, 0, 0, 0.45),
+      0 28px 56px -22px rgba(0, 0, 0, 0.85);
+  }
+  .tilt:hover::after {
+    opacity: 1;
+    background-position: 160% 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lumen {
-    transition: none;
+  .tilt::after {
+    transition: opacity 300ms ease;
+    background-size: 100% 1px;
+    background-position: 0 0;
   }
 }
 

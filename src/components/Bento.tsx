@@ -28,7 +28,7 @@ function BentoCard({ id, title, blurb, icon, tone, className = '', onOpen, child
     <article
       data-card
       data-tone={tone === 'clay' ? 'clay' : undefined}
-      className={`glass lumen group flex w-[86vw] max-w-[360px] shrink-0 snap-center flex-col rounded-[22px] border border-hairline transition-colors duration-200 hover:border-hairline-strong md:w-auto md:max-w-none ${className}`}
+      className={`glass lumen tilt group flex w-[86vw] max-w-[360px] shrink-0 snap-center flex-col rounded-[22px] border border-hairline md:w-auto md:max-w-none ${className}`}
     >
       <div className="flex items-start justify-between gap-4 p-6 pb-5">
         <div className="flex min-w-0 gap-3.5">
@@ -47,10 +47,10 @@ function BentoCard({ id, title, blurb, icon, tone, className = '', onOpen, child
           </div>
         </div>
         <span
-          className="grid size-8 shrink-0 place-items-center rounded-full border border-hairline text-muted-2 transition-colors duration-200 group-hover:border-hairline-strong group-hover:text-ink"
+          className="grid size-8 shrink-0 place-items-center rounded-full border border-hairline text-muted-2 transition-[color,border-color,transform] duration-200 group-hover:scale-105 group-hover:border-hairline-strong group-hover:text-ink"
           aria-hidden
         >
-          <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px" />
+          <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>
       <div className="relative z-10 flex flex-1 flex-col px-6 pb-6">{children}</div>
