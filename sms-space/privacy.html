@@ -103,9 +103,10 @@
               <tr><td><code>RECEIVE_MMS</code>, <code>RECEIVE_WAP_PUSH</code></td><td>Required by Android for every default SMS app. MMS pictures and videos are not downloaded, because the app has no internet access. The app tells you when an MMS arrives so you can open it in another app.</td></tr>
               <tr><td><code>READ_CONTACTS</code> (optional)</td><td>Show saved names and photos.</td></tr>
               <tr><td><code>POST_NOTIFICATIONS</code></td><td>Message, OTP and transaction notifications.</td></tr>
-              <tr><td><code>USE_BIOMETRIC</code></td><td>App Lock, Hidden Vault and protected settings.</td></tr>
+              <tr><td><code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code></td><td>App Lock, Hidden Vault and protected settings. <code>USE_FINGERPRINT</code> is added by Android's biometric library for older Android versions.</td></tr>
               <tr><td><code>VIBRATE</code></td><td>Notification and touch feedback.</td></tr>
               <tr><td><code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>FOREGROUND_SERVICE</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Added by Android's WorkManager library so sorting can run reliably in the background. Without the internet permission, the app still cannot go online.</td></tr>
+              <tr><td><code>com.claybird.smsspace.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></td><td>Added by Android's core library. It is private to SMS Space and keeps the app's internal messages from reaching other apps.</td></tr>
               <tr><td>Notification Access (optional, off by default)</td><td>Read payment alerts from a fixed list of UPI and banking apps, as described in section 3. You can turn it off at any time in the app or in Android Settings.</td></tr>
             </tbody>
           </table>
