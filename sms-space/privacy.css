@@ -6,7 +6,7 @@
 @font-face { font-family: 'JetBrains Mono Variable'; font-weight: 100 800; font-display: swap; src: url('../brand/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations'); }
 
 :root {
-  --canvas: #ffffff; --canvas-2: #f6f8fc; --card: #ffffff;
+  --canvas: #ffffff; --canvas-2: #f8f9fc; --card: #ffffff; --scroll-thumb: rgba(15, 23, 42, 0.24);
   --ink: #0a2540; --ink-2: #0f172a; --muted: #425466; --muted-2: #566478;
   --hairline: rgba(15, 23, 42, 0.09); --hairline-strong: rgba(15, 23, 42, 0.16); --guide: rgba(15, 23, 42, 0.055);
   --indigo: #4b3bc4; --indigo-text: #4535b8; --indigo-soft: #efedff; --success: #0b7a4b; --success-soft: #e3f6ec;
@@ -17,7 +17,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --canvas: #0c0b1d; --canvas-2: #111026; --card: #14132c;
+    --canvas: #0b0d17; --canvas-2: #111424; --card: #111424; --scroll-thumb: rgba(243, 242, 253, 0.24);
     --ink: #f3f2fd; --ink-2: #e7e6f7; --muted: #b0b1cf; --muted-2: #9a9bbd;
     --hairline: rgba(255, 255, 255, 0.09); --hairline-strong: rgba(255, 255, 255, 0.16); --guide: rgba(255, 255, 255, 0.045);
     --indigo: #6e5ff2; --indigo-text: #aea4ff; --indigo-soft: #221f4d; --success: #4ed19a; --success-soft: #123326;
@@ -27,7 +27,7 @@
   :root:not([data-theme='light']) .mark-dark { display: block; }
 }
 :root[data-theme='dark'] {
-  --canvas: #0c0b1d; --canvas-2: #111026; --card: #14132c;
+  --canvas: #0b0d17; --canvas-2: #111424; --card: #111424; --scroll-thumb: rgba(243, 242, 253, 0.24);
   --ink: #f3f2fd; --ink-2: #e7e6f7; --muted: #b0b1cf; --muted-2: #9a9bbd;
   --hairline: rgba(255, 255, 255, 0.09); --hairline-strong: rgba(255, 255, 255, 0.16); --guide: rgba(255, 255, 255, 0.045);
   --indigo: #6e5ff2; --indigo-text: #aea4ff; --indigo-soft: #221f4d; --success: #4ed19a; --success-soft: #123326;
@@ -111,8 +111,25 @@ td:first-child { min-width: 12ch; }
 .site-footer .wrap-wide { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 24px 0; font-size: 13px; color: var(--muted-2); }
 .site-footer a { color: var(--muted); }
 
+/* Scrollbars. Without JavaScript: a thin native bar in the page colours. With JavaScript on a mouse or
+   trackpad: the native bar is hidden and privacy.js draws a thin bar that fades in only while scrolling. */
+html { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+html::-webkit-scrollbar { width: 8px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+@media (pointer: fine) {
+  html.os-on { scrollbar-width: none; }
+  html.os-on::-webkit-scrollbar { display: none; }
+}
+.os-rail { position: fixed; top: 0; right: 0; bottom: 0; width: 14px; z-index: 50; touch-action: none; }
+.os-thumb { position: absolute; top: 0; right: 3px; width: 3px; border-radius: 999px; background: var(--scroll-thumb); opacity: 0;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), width 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+.os-thumb.is-shown { opacity: 1; }
+.os-rail:hover .os-thumb, .os-thumb.is-dragging { opacity: 1; width: 6px; background: var(--indigo); }
+html.os-dragging, html.os-dragging * { user-select: none; -webkit-user-select: none; cursor: default; }
+
 [hidden] { display: none !important; }
 @media print {
-  .site-header, .toc, .copy-btn, .theme-btn { display: none !important; }
+  .site-header, .toc, .copy-btn, .theme-btn, .os-rail { display: none !important; }
   body { background: #fff; color: #000; }
 }
