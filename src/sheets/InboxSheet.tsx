@@ -10,14 +10,14 @@ import { EASE } from '../lib/motion'
 const TABS: { id: InboxTab; label: string; icon: typeof Inbox }[] = [
   { id: 'inbox', label: 'Inbox', icon: Inbox },
   { id: 'otps', label: 'OTPs', icon: KeyRound },
-  { id: 'bills', label: 'Bills', icon: Receipt },
+  { id: 'bills', label: 'Services', icon: Receipt },
 ]
 
 const CATEGORY_TINT: Record<DemoMessage['category'], string> = {
   Personal: 'bg-[#E6EEFF] text-[#1659D1] dark:bg-[#16233F] dark:text-[#6EA6FF]',
   OTP: 'bg-[#EFEDFF] text-[#4535B8] dark:bg-[#221F4D] dark:text-[#AEA4FF]',
   Finance: 'bg-[#E3F6EC] text-[#0B7A4B] dark:bg-[#123326] dark:text-[#4ED19A]',
-  'Bills & Travel': 'bg-[#FFF3DC] text-[#8A4B00] dark:bg-[#3A2A10] dark:text-[#FFC163]',
+  Services: 'bg-[#FFF3DC] text-[#8A4B00] dark:bg-[#3A2A10] dark:text-[#FFC163]',
   Offers: 'bg-[#FDECEF] text-[#B02A42] dark:bg-[#3A1621] dark:text-[#FF9AAC]',
 }
 
@@ -94,6 +94,9 @@ export function SmsSpacePhone({ compact = false }: { compact?: boolean }) {
                   <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${CATEGORY_TINT[m.category]}`}>
                     {m.category}
                   </span>
+                  {m.chip && (
+                    <span className="rounded-full border border-hairline px-2 py-0.5 text-[10px] font-semibold text-muted">{m.chip}</span>
+                  )}
                   {m.due && (
                     <span className="rounded-full bg-amber-soft px-2 py-0.5 text-[10px] font-semibold text-amber">{m.due}</span>
                   )}
@@ -127,7 +130,7 @@ export function InboxSheet() {
         body={
           <p>
             SMS Space reads the sender header and the words in each message, then files it as Personal, OTP, Finance,
-            Bills &amp; Travel or Offers. The sorting rules run on your phone, so nothing is uploaded to decide where a
+            Services or Offers. The sorting rules run on your phone, so nothing is uploaded to decide where a
             message goes.
           </p>
         }

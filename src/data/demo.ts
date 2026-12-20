@@ -8,7 +8,9 @@ export interface DemoMessage {
   header: string
   preview: string
   time: string
-  category: 'Personal' | 'OTP' | 'Finance' | 'Bills & Travel' | 'Offers'
+  category: 'Personal' | 'OTP' | 'Finance' | 'Services' | 'Offers'
+  /** The filter chip inside Services, as the app names them. */
+  chip?: 'Bills' | 'Govt' | 'Bookings' | 'Account' | 'Travel'
   otp?: string
   unread?: boolean
   due?: string
@@ -19,7 +21,7 @@ export const inboxMessages: Record<InboxTab, DemoMessage[]> = {
     { id: 'm1', sender: 'Amma', header: '+91 ••••• •••21', preview: 'Reached home safely. Call when free.', time: '9:38', category: 'Personal', unread: true },
     { id: 'm2', sender: 'HDFC Bank', header: 'VM-HDFCBK-S', preview: '482913 is your OTP for NetBanking login.', time: '9:36', category: 'OTP', otp: '482913', unread: true },
     { id: 'm3', sender: 'ICICI Bank', header: 'AD-ICICIT-T', preview: 'Rs 349.00 debited via UPI to Swiggy.', time: '8:12', category: 'Finance' },
-    { id: 'm4', sender: 'IRCTC', header: 'AD-IRCTCI-S', preview: 'PNR 4521986730 · 12760 HYB to MAS · B2 34', time: 'Yesterday', category: 'Bills & Travel' },
+    { id: 'm4', sender: 'IRCTC', header: 'AD-IRCTCI-S', preview: 'PNR 4521986730 · 12760 HYB to MAS · B2 34', time: 'Yesterday', category: 'Services', chip: 'Travel' },
     { id: 'm5', sender: 'Zomato', header: 'AD-ZOMATO-P', preview: 'Flat 40% off on your next order tonight', time: 'Yesterday', category: 'Offers' },
   ],
   otps: [
@@ -28,9 +30,11 @@ export const inboxMessages: Record<InboxTab, DemoMessage[]> = {
     { id: 'o3', sender: 'DigiLocker', header: 'BP-DGLOCK-G', preview: 'Sign-in code · do not share', time: 'Mon', category: 'OTP', otp: '660154' },
   ],
   bills: [
-    { id: 'b1', sender: 'Airtel', header: 'VK-AIRTEL-S', preview: 'Postpaid bill Rs 599 due on 24 Dec', time: '7:15', category: 'Bills & Travel', due: 'Due in 4 days' },
-    { id: 'b2', sender: 'TGSPDCL', header: 'JA-TSSPDC-S', preview: 'Electricity bill Rs 1,284 for Nov', time: 'Mon', category: 'Bills & Travel', due: 'Due 28 Dec' },
-    { id: 'b3', sender: 'EPFO', header: 'AD-EPFOHO-G', preview: 'Contribution of Rs 1,800 credited', time: 'Sun', category: 'Bills & Travel' },
+    { id: 'b1', sender: 'Airtel', header: 'VK-AIRTEL-S', preview: 'Postpaid bill Rs 599 due on 24 Dec', time: '7:15', category: 'Services', chip: 'Bills', due: 'Due in 4 days' },
+    { id: 'b2', sender: 'Apollo Clinic', header: 'VM-APOLLO-S', preview: 'Appointment confirmed for 23 Dec, 10:30 AM', time: 'Mon', category: 'Services', chip: 'Bookings' },
+    { id: 'b3', sender: 'EPFO', header: 'AD-EPFOHO-G', preview: 'Contribution of Rs 1,800 credited', time: 'Sun', category: 'Services', chip: 'Govt' },
+    { id: 'b4', sender: 'TGSPDCL', header: 'JA-TSSPDC-S', preview: 'Electricity bill Rs 1,284 for Nov', time: 'Sun', category: 'Services', chip: 'Bills', due: 'Due 28 Dec' },
+    { id: 'b5', sender: 'Swiggy', header: 'AD-SWIGGY-S', preview: 'The email on your account was changed', time: 'Sat', category: 'Services', chip: 'Account' },
   ],
 }
 
@@ -87,8 +91,8 @@ export const operatorCodes: Record<string, string> = { A: 'Airtel', V: 'Vi', J: 
 export const circleCodes: Record<string, string> = { D: 'Delhi', M: 'Mumbai', A: 'Andhra Pradesh and Telangana' }
 
 export const suffixMeaning: Record<string, { label: string; detail: string; tint: 'success' | 'cobalt' | 'indigo' | 'amber'; filesTo: string }> = {
-  G: { label: 'Government', detail: 'Sent by a government body', tint: 'success', filesTo: 'Bills & Travel · Govt' },
+  G: { label: 'Government', detail: 'Sent by a government body', tint: 'success', filesTo: 'Services · Govt' },
   T: { label: 'Transactional', detail: 'Bank debit, credit or account alert', tint: 'cobalt', filesTo: 'Finance' },
-  S: { label: 'Service', detail: 'Updates, bills and codes you signed up for', tint: 'indigo', filesTo: 'Bills & Travel' },
+  S: { label: 'Service', detail: 'Updates, bills and codes you signed up for', tint: 'indigo', filesTo: 'Services' },
   P: { label: 'Promotional', detail: 'Marketing and offers', tint: 'amber', filesTo: 'Offers, silent' },
 }

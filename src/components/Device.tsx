@@ -29,8 +29,8 @@ const ROWS = [
   { name: 'Amma', initial: 'A', tint: 'bg-[#E6EEFF] text-[#1659D1] dark:bg-[#16233F] dark:text-[#6EA6FF]', time: '9:38', text: 'Reached home safely. Call when free.', tag: 'Personal', unread: true },
   { name: 'HDFC Bank', initial: 'H', tint: 'bg-[#EFEDFF] text-[#4535B8] dark:bg-[#221F4D] dark:text-[#AEA4FF]', time: '9:36', text: 'OTP 482913 for NetBanking login', tag: 'OTP', unread: true },
   { name: 'ICICI Bank', initial: 'I', tint: 'bg-[#E3F6EC] text-[#0B7A4B] dark:bg-[#123326] dark:text-[#4ED19A]', time: '8:12', text: '₹349.00 debited via UPI to Swiggy', tag: 'Finance' },
-  { name: 'IRCTC', initial: 'I', tint: 'bg-[#FFF3DC] text-[#8A4B00] dark:bg-[#3A2A10] dark:text-[#FFC163]', time: 'Yest.', text: 'PNR 4521986730 · B2 34 · HYB to MAS', tag: 'Travel' },
-  { name: 'Airtel', initial: 'A', tint: 'bg-[#FFF3DC] text-[#8A4B00] dark:bg-[#3A2A10] dark:text-[#FFC163]', time: 'Yest.', text: 'Postpaid bill ₹599 due on 24 Dec', tag: 'Bills' },
+  { name: 'IRCTC', initial: 'I', tint: 'bg-[#FFF3DC] text-[#8A4B00] dark:bg-[#3A2A10] dark:text-[#FFC163]', time: 'Yest.', text: 'PNR 4521986730 · B2 34 · HYB to MAS', tag: 'Services · Travel' },
+  { name: 'Airtel', initial: 'A', tint: 'bg-[#FFF3DC] text-[#8A4B00] dark:bg-[#3A2A10] dark:text-[#FFC163]', time: 'Yest.', text: 'Postpaid bill ₹599 due on 24 Dec', tag: 'Services · Bills' },
   { name: 'Zomato', initial: 'Z', tint: 'bg-canvas-3 text-muted-2', time: 'Mon', text: 'Flat 40% off on your next order', tag: 'Offers · silent' },
 ]
 
@@ -43,7 +43,7 @@ export function SmsSpaceInbox() {
         <Search className="size-[18px] text-muted-2" aria-hidden />
       </div>
       <div className="flex gap-1.5 px-4 pb-2.5">
-        {['All', 'OTP', 'Finance', 'Bills'].map((chip, i) => (
+        {['All', 'OTP', 'Finance', 'Services'].map((chip, i) => (
           <span
             key={chip}
             className={`rounded-full px-3 py-1 text-[11px] font-medium ${i === 0 ? 'bg-cobalt text-white' : 'bg-canvas-2 text-muted'}`}
