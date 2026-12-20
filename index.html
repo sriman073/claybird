@@ -1,95 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Claybird · SMS Space, the offline SMS organizer for India</title>
-  <meta name="description" content="Claybird is an independent app studio. SMS Space is a 100% offline Android SMS organizer and on-device expense tracker with no internet permission.">
-  <meta name="theme-color" content="#F6F7FB" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B0E14" media="(prefers-color-scheme: dark)">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <link rel="icon" type="image/png" href="assets/sms-space-icon.png">
-  <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-  <header class="site">
-    <div class="wrap">
-      <a class="brand" href="./">Claybird</a>
-      <nav class="site" aria-label="Main">
-        <a href="#sms-space">SMS Space</a>
-        <a href="#download">Download</a>
-        <a href="sms-space/privacy.html">Privacy</a>
-      </nav>
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Claybird · Calm, offline-first apps from Hyderabad</title>
+    <meta name="description" content="Claybird is an independent app studio. SMS Space is an offline Android SMS organizer and on-device expense tracker for India, with no internet permission, no ads and no trackers." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-avLqFniHyQdUn4OOMHCnK1x7KAKK5d/0PyxNEjyb/s0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
+    <link rel="icon" href="./brand/claybird-favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./brand/claybird-favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="./brand/claybird-favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="./brand/claybird-favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="alternate icon" href="./brand/claybird-favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./brand/claybird-tile-light-192.png" />
+    <link rel="preload" href="./brand/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./brand/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Claybird" />
+    <meta property="og:title" content="Claybird · Calm, offline-first apps" />
+    <meta property="og:description" content="SMS Space: an offline SMS organizer and expense tracker for India. No internet permission, no ads, no trackers." />
+    <meta property="og:url" content="https://sriman073.github.io/claybird/" />
+    <meta property="og:image" content="https://sriman073.github.io/claybird/brand/claybird-tile-light-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta name="twitter:card" content="summary" />
+    <script>(function(){try{var t=localStorage.getItem('claybird-theme');if(t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();</script>
+    <style>
+      /* Shown only when the app script doesn't run: no JavaScript, or an old static host. */
+      #root[data-static] { max-width: 68ch; margin: 0 auto; padding: 48px 20px; font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #0a2540; }
+      #root[data-static] img { display: block; width: 56px; height: 56px; }
+      #root[data-static] h1 { font-size: 32px; line-height: 1.15; margin: 20px 0 12px; }
+      #root[data-static] a { color: #4535b8; }
+      #root[data-static] .note { margin-top: 24px; padding: 12px 16px; border: 1px solid rgba(15, 23, 42, 0.12); border-radius: 12px; font-size: 14px; color: #425466; }
+      @media (prefers-color-scheme: dark) {
+        html:not(.dark) #root[data-static] { color: #f3f2fd; }
+        html:not(.dark) body:has(#root[data-static]) { background: #0c0b1d; }
+        html:not(.dark) #root[data-static] a { color: #aea4ff; }
+      }
+      .dark body:has(#root[data-static]) { background: #0c0b1d; }
+      .dark #root[data-static] { color: #f3f2fd; }
+      .dark #root[data-static] a { color: #aea4ff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-static>
+      <img src="./brand/claybird-mark-full.svg" alt="Claybird" width="56" height="56" />
+      <h1>Claybird</h1>
+      <p>An independent app studio in Hyderabad, making calm, offline-first apps.</p>
+      <p><strong>SMS Space</strong> is an offline SMS organizer and on-device expense tracker for Android, made for India. It has no internet permission, no ads and no trackers. Coming soon to Google Play.</p>
+      <ul>
+        <li><a href="./sms-space/privacy.html">SMS Space Privacy Policy</a></li>
+        <li><a href="https://github.com/sriman073/claybird/releases">GitHub Releases</a></li>
+        <li><a href="mailto:claybird.apps@gmail.com">claybird.apps@gmail.com</a></li>
+      </ul>
+      <noscript><p class="note">This page works best with JavaScript turned on, for the interactive app previews. Everything important is in the links above, and the privacy policy works without JavaScript.</p></noscript>
     </div>
-  </header>
-
-  <main>
-    <div class="wrap">
-      <section class="hero" id="sms-space" aria-labelledby="title">
-        <img src="assets/sms-space-icon.png" alt="SMS Space app icon" width="88" height="88">
-        <p class="eyebrow">A Claybird app</p>
-        <h1 id="title">SMS Space</h1>
-        <p class="lede">A calm, 100% offline SMS organizer and on-device expense tracker for Android, made for India. Your messages never leave your phone.</p>
-        <ul class="pills" aria-label="Highlights">
-          <li>No internet permission</li>
-          <li>No servers, ads or trackers</li>
-          <li>DPDP Act 2023 ready</li>
-        </ul>
-        <div class="actions" id="download">
-          <a class="button primary" href="https://github.com/sriman073/claybird/releases">Download APK from GitHub Releases</a>
-          <a class="button quiet" href="#play" aria-disabled="true">Google Play · Coming soon</a>
-        </div>
-      </section>
-
-      <h2>What SMS Space does</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Smart Inbox and OTPs</h3>
-          <p>Sorts SMS into Personal, OTP, Finance, Offers and Bills &amp; Travel. OTPs show up front and copy in one tap, then clear from the clipboard.</p>
-        </div>
-        <div class="card">
-          <h3>Offline expense ledger</h3>
-          <p>Bank SMS become a monthly ledger with categories. Optional payment-alert reading catches UPI spends of ₹500 or less that banks no longer text about.</p>
-        </div>
-        <div class="card">
-          <h3>Bills, travel and government</h3>
-          <p>Reads TRAI DLT sender headers to file bills, tickets and government messages in their own place.</p>
-        </div>
-        <div class="card">
-          <h3>Scam Guard</h3>
-          <p>Warns about look-alike and spoofed links, direct app-download links and personal numbers posing as banks or brands. It runs on your phone and never deletes anything.</p>
-        </div>
-        <div class="card">
-          <h3>Hidden Vault and App Lock</h3>
-          <p>Keep private threads behind your fingerprint or screen lock. Sensitive details stay hidden on the lock screen.</p>
-        </div>
-        <div class="card">
-          <h3>Indian languages</h3>
-          <p>Use the app in English, Hindi, Telugu, Tamil or Urdu. The privacy notice is also in Kannada and Malayalam.</p>
-        </div>
-      </div>
-
-      <h2 id="privacy">Private by design</h2>
-      <p>SMS Space does not ask Android for internet access, so it cannot send your data anywhere. Everything is stored in an encrypted database on your phone. Backups you make are encrypted with your own passphrase. Claybird never collects, sees or sells your data.</p>
-      <p><a href="sms-space/privacy.html">Read the SMS Space Privacy Policy</a></p>
-
-      <h2 id="play">Download</h2>
-      <div class="note">
-        <p style="margin:0 0 8px"><strong>Google Play:</strong> coming soon.</p>
-        <p style="margin:0">Signed APKs for direct install will be published on <a href="https://github.com/sriman073/claybird/releases">GitHub Releases</a>. Only install SMS Space from Google Play or from that page.</p>
-      </div>
-
-      <h2>About Claybird</h2>
-      <p>Claybird is an independent app studio that makes small, careful apps that respect your privacy. Questions, feedback or privacy requests: <a href="mailto:claybird.apps@gmail.com">claybird.apps@gmail.com</a>.</p>
-    </div>
-  </main>
-
-  <footer class="site">
-    <div class="wrap">
-      <span>© 2026 Claybird</span>
-      <span><a href="sms-space/privacy.html">SMS Space Privacy Policy</a> · <a href="mailto:claybird.apps@gmail.com">claybird.apps@gmail.com</a></span>
-    </div>
-  </footer>
-</body>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
