@@ -115,7 +115,7 @@ export function HeroStage({
           <div className="min-w-0">
             <p className="text-[11px] font-medium text-muted-2">Next stop</p>
             <p className="font-display text-[18px] leading-tight font-semibold tracking-tight text-ink">Hampi</p>
-            <p className="font-mono text-[10.5px] text-muted">HYD → GOA · lunch 1:30 PM</p>
+            <p className="font-mono text-[10.5px] text-muted">Lunch at 1:30 PM</p>
           </div>
         </Floating>
       </>

@@ -4,7 +4,7 @@ const PALETTE = ['#5b4ad8', '#8c93f5', '#3fb8ec', '#f08a5d', '#e3a03c']
 const WIDTHS = [1, 1.25, 1.5, 1, 1.75, 1.25, 1, 1.5, 1.25, 1]
 const COUNT = 10
 // How far each strand drifts from the centre line at each anchor. Mixed signs make strands cross.
-const SPREAD = [10, 18, -16, 7, -14, 20]
+const SPREAD = [12, 22, -12, 17, -10, 22]
 
 function strand(i: number) {
   const k = i - (COUNT - 1) / 2

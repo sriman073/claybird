@@ -79,7 +79,7 @@ function TripSplit() {
   const pillId = useId()
   return (
     <div className="stage-clay flex flex-1 flex-col rounded-2xl border border-hairline p-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="rounded-full bg-card px-2.5 py-1 font-mono text-[11px] font-semibold whitespace-nowrap text-ink shadow-edge">
           HYD → GOA · 4 friends
         </span>
@@ -108,7 +108,7 @@ function TripSplit() {
           ))}
         </div>
       </div>
-      <div className="mt-4 min-h-[132px] flex-1" aria-live="polite">
+      <div className="mt-4 flex min-h-[132px] flex-1 flex-col justify-center" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={view}
