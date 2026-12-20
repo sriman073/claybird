@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { Car, Maximize2 } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from './ui'
 import { SmsSpacePhone } from '../sheets/InboxSheet'
-import { SpendDonut } from '../sheets/FinanceSheet'
+import { ExportFormats, SpendDonut } from '../sheets/FinanceSheet'
 import { HeaderPlayground } from '../sheets/ScamSheet'
 import { ManifestInspector } from '../sheets/PrivacySheet'
 import type { SheetId } from '../lib/sheets'
@@ -12,68 +12,78 @@ interface CardProps {
   id: SheetId
   title: string
   blurb: string
-  wash: string
   className?: string
   onOpen: (id: SheetId) => void
   children: ReactNode
 }
 
-function BentoCard({ id, title, blurb, wash, className = '', onOpen, children }: CardProps) {
+function BentoCard({ id, title, blurb, className = '', onOpen, children }: CardProps) {
   return (
     <article
-      className={`group relative flex flex-col overflow-hidden rounded-[24px] border border-hairline bg-card shadow-card transition-[border-color,transform] duration-200 hover:border-hairline-strong ${className}`}
+      className={`group relative flex flex-col rounded-[22px] border border-hairline bg-card shadow-edge transition-colors duration-200 hover:border-hairline-strong ${className}`}
     >
-      <div
-        className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full opacity-60 blur-3xl transition-opacity duration-300 group-hover:opacity-90 dark:opacity-20 dark:group-hover:opacity-35"
-        style={{ background: wash }}
-        aria-hidden
-      />
-      <div className="relative flex items-start justify-between gap-4 p-6 pb-4">
+      <div className="flex items-start justify-between gap-4 p-6 pb-5">
         <div>
-          <h3 className="font-display text-xl font-semibold tracking-tight text-ink">
+          <h3 className="font-display text-[19px] font-semibold tracking-tight text-ink">
             <button
               type="button"
               onClick={() => onOpen(id)}
-              className="text-left after:absolute after:inset-0 after:z-0 after:content-['']"
+              className="text-left after:absolute after:inset-0 after:z-0 after:rounded-[22px] after:content-['']"
             >
               {title}
             </button>
           </h3>
           <p className="mt-1.5 max-w-md text-[14px] leading-relaxed text-muted">{blurb}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => onOpen(id)}
-          className="relative z-10 grid size-9 shrink-0 place-items-center rounded-[10px] border border-hairline bg-card text-muted transition-colors group-hover:border-hairline-strong group-hover:text-ink"
-          aria-label={`Expand: ${title}`}
-          tabIndex={-1}
+        <span
+          className="grid size-8 shrink-0 place-items-center rounded-full border border-hairline text-muted-2 transition-colors duration-200 group-hover:border-hairline-strong group-hover:text-ink"
+          aria-hidden
         >
-          <Maximize2 className="size-4" aria-hidden />
-        </button>
+          <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-px group-hover:-translate-y-px" />
+        </span>
       </div>
-      <div className="relative z-10 flex flex-1 flex-col px-6 pb-6">{children}</div>
+      <div className="@container relative z-10 flex flex-1 flex-col px-6 pb-6">{children}</div>
     </article>
   )
 }
 
-/** A tiny road-trip strip: three stops joined by a dashed road, with the convoy partway along. */
-function RouteStrip() {
-  const stops = ['Start', 'Lunch stop', 'Stay']
+/** Wandrly's trip and split card: a route chip, three stops and the settled split. */
+function TripCard() {
+  const stops = [
+    { place: 'Hyderabad', note: 'Sat 5:30 AM' },
+    { place: 'Hampi', note: 'Lunch and a walk' },
+    { place: 'Goa', note: 'Check-in 7 PM' },
+  ]
   return (
-    <div aria-hidden className="relative pt-1">
-      <div className="absolute top-[13px] right-3 left-3 border-t-2 border-dashed border-hairline-strong" />
-      <div className="absolute top-[12px] left-3 h-[3px] w-[28%] rounded-full bg-indigo" />
-      <div className="relative flex justify-between">
-        {stops.map((stop, i) => (
-          <div key={stop} className="flex flex-col items-center gap-1.5">
-            <span className={`size-[11px] rounded-full border-2 ${i === 0 ? 'border-indigo bg-indigo' : 'border-hairline-strong bg-card'}`} />
-            <span className="font-mono text-[10px] text-muted-2">{stop}</span>
-          </div>
-        ))}
+    <div className="stage-clay rounded-2xl border border-hairline p-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="rounded-full bg-card px-2.5 py-1 font-mono text-[11px] font-semibold whitespace-nowrap text-ink shadow-edge">
+          HYD → GOA · 4 friends
+        </span>
+        <span className="flex -space-x-1.5" aria-hidden>
+          {['#E5603F', '#6E5FF2', '#2C8DF0', '#34B3C9'].map((c, i) => (
+            <span key={c} className="grid size-5 place-items-center rounded-full border-2 border-card text-[9px] font-bold text-white" style={{ background: c }}>
+              {'SRAK'[i]}
+            </span>
+          ))}
+        </span>
       </div>
-      <span className="absolute top-[3px] left-[calc(28%+1px)] grid size-[22px] place-items-center rounded-full bg-coral text-white shadow-card">
-        <Car className="size-3" strokeWidth={2.5} />
-      </span>
+      <ol className="mt-4 space-y-0">
+        {stops.map((s, i) => (
+          <li key={s.place} className="relative flex gap-3 pb-3 last:pb-0">
+            {i < stops.length - 1 && <span className="absolute top-3 left-[4.5px] h-full w-px bg-hairline-strong" aria-hidden />}
+            <span className={`relative mt-1 size-2.5 shrink-0 rounded-full ${i === 0 ? 'bg-coral' : 'border border-hairline-strong bg-card'}`} aria-hidden />
+            <p className="flex min-w-0 flex-1 items-baseline justify-between gap-2 text-[13px]">
+              <span className="font-medium text-ink">{s.place}</span>
+              <span className="truncate text-[12px] text-muted-2">{s.note}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3 text-[13px]">
+        <span className="text-muted">Split settled</span>
+        <span className="font-semibold text-ink tabular">₹4,850 / person</span>
+      </p>
     </div>
   )
 }
@@ -85,53 +95,54 @@ export function Bento({ onOpen }: { onOpen: (id: SheetId) => void }) {
       <div className="mx-auto w-[min(1200px,calc(100%-32px))] md:w-[min(1200px,calc(100%-48px))]">
         <SectionHeading
           id="apps-title"
-          eyebrow="Apps · SMS Space"
+          eyebrow="SMS Space · Try it here"
           title="Everything an SMS app should do, and nothing it shouldn't."
-          lead="Try each part right here, then open a card for the full tour."
+          lead="Each card works. Open one for the full tour."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-12 md:gap-5">
           <BentoCard
             id="inbox"
             title="Smart Inbox & 1-tap OTPs"
-            blurb="Personal, OTP, Finance, Bills & Travel and Offers, sorted on your phone."
-            wash="radial-gradient(circle, #8d93f6, transparent 70%)"
-            className="md:col-span-7"
+            blurb="Five categories, sorted on the phone. Codes copy in one tap."
+            className="md:col-span-6 lg:col-span-7"
             onOpen={onOpen}
           >
-            <div className="flex-1 rounded-2xl bg-canvas-2 px-3 pt-4 pb-2">
-              <SmsSpacePhone compact />
+            <div className="stage flex flex-1 items-end justify-center rounded-2xl border border-hairline px-4 pt-6">
+              <div className="-mb-px w-full max-w-[272px] [&>div]:rounded-b-none [&>div]:border-b-0 [&>div>div]:rounded-b-none">
+                <SmsSpacePhone compact />
+              </div>
             </div>
           </BentoCard>
           <BentoCard
             id="finance"
             title="Offline finance, PDF & Excel"
-            blurb="Bank SMS become a monthly ledger. Export a visual PDF or a 3-sheet workbook."
-            wash="radial-gradient(circle, #74cdf2, transparent 70%)"
-            className="md:col-span-5"
+            blurb="Bank alerts become a monthly ledger you can export."
+            className="md:col-span-6 lg:col-span-5"
             onOpen={onOpen}
           >
-            <div className="flex flex-1 items-center justify-center rounded-2xl bg-canvas-2 p-4">
-              <SpendDonut size={176} />
+            <div className="grid flex-1 content-center items-center gap-5 @[400px]:grid-cols-[auto_1fr]">
+              <div className="justify-self-center">
+                <SpendDonut size={168} legend={false} />
+              </div>
+              <ExportFormats />
             </div>
           </BentoCard>
           <BentoCard
             id="scam-guard"
-            title="TRAI DLT decoder & Scam Guard"
-            blurb="Reads the sender header and flags messages that pretend to be someone else."
-            wash="radial-gradient(circle, #ff9c7a, transparent 70%)"
-            className="md:col-span-4"
+            title="DLT decoder & Scam Guard"
+            blurb="Reads the sender header. Flags what pretends to be a bank."
+            className="md:col-span-6 lg:col-span-4"
             onOpen={onOpen}
           >
-            <div className="flex flex-1 flex-col justify-center rounded-2xl bg-canvas-2 p-4">
+            <div className="flex flex-1 flex-col justify-center">
               <HeaderPlayground compact />
             </div>
           </BentoCard>
           <BentoCard
             id="privacy-proof"
             title="Zero internet, by design"
-            blurb="The permission that would let it go online isn't there. Check the manifest."
-            wash="radial-gradient(circle, #6e5ff2, transparent 70%)"
-            className="md:col-span-4"
+            blurb="The permission to go online was never declared."
+            className="md:col-span-6 lg:col-span-4"
             onOpen={onOpen}
           >
             <div className="flex flex-1 flex-col justify-center">
@@ -140,23 +151,13 @@ export function Bento({ onOpen }: { onOpen: (id: SheetId) => void }) {
           </BentoCard>
           <BentoCard
             id="wandrly"
-            title="Also from Claybird"
-            blurb="Wandrly, for group road trips and fair cost splits, plus a note from the studio."
-            wash="radial-gradient(circle, #ffc27a, transparent 70%)"
-            className="md:col-span-4"
+            title={`Next: ${wandrly.name}`}
+            blurb={`Group road trips and fair splits. ${statusLabel(wandrly)}.`}
+            className="md:col-span-12 lg:col-span-4"
             onOpen={onOpen}
           >
-            <div className="flex flex-1 flex-col justify-center gap-4 rounded-2xl border border-hairline bg-canvas-2 p-4">
-              <RouteStrip />
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="font-display text-lg font-semibold tracking-tight text-ink">{wandrly.name}</p>
-                  <p className="mt-0.5 text-[13px] text-muted">{wandrly.tagline}</p>
-                </div>
-                <span className="shrink-0 rounded-full bg-amber-soft px-2.5 py-1 text-[11px] font-semibold text-amber">
-                  {statusLabel(wandrly)}
-                </span>
-              </div>
+            <div className="flex flex-1 flex-col justify-center">
+              <TripCard />
             </div>
           </BentoCard>
         </div>

@@ -1,4 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
+import { OverlayScrollbar } from './components/OverlayScrollbar'
+import { EASE } from './lib/motion'
+import { useMediaQuery } from './lib/useMediaQuery'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { TrustStrip } from './components/TrustStrip'
@@ -26,6 +30,10 @@ const SHEETS: Record<SheetId, { title: string; render: () => React.ReactNode }> 
 export default function App() {
   const [sheet, setSheet] = useState<SheetId | null>(() => sheetFromHash())
   const [shown, setShown] = useState<SheetId | null>(sheet)
+  const reduced = useReducedMotion()
+  const desktop = useMediaQuery('(min-width: 768px)')
+  const [origin, setOrigin] = useState('50% 50%')
+  const recede = sheet !== null && desktop && !reduced
 
   // Keep the last sheet's content mounted while it slides away.
   useEffect(() => {
@@ -37,6 +45,11 @@ export default function App() {
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+
+  // The page recedes toward the middle of what is on screen, not the middle of the whole document.
+  useEffect(() => {
+    if (sheet) setOrigin(`50% ${window.scrollY + window.innerHeight / 2}px`)
+  }, [sheet])
 
   const open = useCallback((id: SheetId) => {
     writeSheetHash(id)
@@ -64,7 +77,13 @@ export default function App() {
           <span />
         </div>
       </div>
-      <div className="relative z-[1]" inert={sheet !== null}>
+      <motion.div
+        className="relative z-[1]"
+        inert={sheet !== null}
+        style={{ transformOrigin: origin }}
+        animate={recede ? { scale: 0.985, opacity: 0.92 } : { scale: 1, opacity: 1 }}
+        transition={{ duration: 0.42, ease: EASE }}
+      >
         <Header />
         <main>
           <Hero onExplore={() => open('inbox')} />
@@ -75,7 +94,8 @@ export default function App() {
           <Faq />
         </main>
         <Footer />
-      </div>
+      </motion.div>
+      <OverlayScrollbar />
       <Sheet open={sheet !== null} onClose={close} title={shown ? SHEETS[shown].title : ''}>
         {shown && SHEETS[shown].render()}
       </Sheet>

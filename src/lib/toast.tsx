@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { CheckCircle2, Info } from 'lucide-react'
+import { EASE } from './motion'
 
 type Tone = 'success' | 'info'
 interface Toast {
@@ -37,7 +38,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+              transition={{ duration: 0.32, ease: EASE }}
               className="pointer-events-auto flex max-w-md items-start gap-2.5 rounded-2xl border border-hairline bg-ink px-4 py-3 text-sm leading-snug text-canvas shadow-card"
             >
               {toast.tone === 'success' ? (

@@ -26,28 +26,57 @@ const STATE_STYLE: Record<PermissionRow['state'], string> = {
   optional: 'bg-amber-soft text-amber',
 }
 
+/** Bento view: the merged manifest as a diff, one permission per line, never wrapped. */
+function ManifestDiff() {
+  const absent = manifestRows.filter((r) => r.state === 'absent')
+  return (
+    <div className="overflow-hidden rounded-2xl border border-hairline bg-card font-mono text-[12px] leading-[1.9]">
+      <div className="flex items-center justify-between gap-3 border-b border-hairline px-3.5 py-2 text-[11px] text-muted-2">
+        <span className="whitespace-nowrap">AndroidManifest.xml</span>
+        <span className="whitespace-nowrap">merged</span>
+      </div>
+      <div className="overflow-x-auto px-1.5 py-2 no-scrollbar">
+        <p className="px-2 text-muted-2">{'<!-- not declared -->'}</p>
+        {absent.map((row) => (
+          <p key={row.name} className="flex gap-2.5 rounded-md bg-success-soft/60 px-2 whitespace-nowrap">
+            <span className="text-success select-none" aria-hidden>−</span>
+            <span className="text-ink-2">
+              <span className="sr-only">Not declared: </span>
+              {row.name}
+            </span>
+          </p>
+        ))}
+        <p className="mt-1 px-2 text-muted-2">{'<!-- declared -->'}</p>
+        <p className="flex gap-2.5 px-2 whitespace-nowrap">
+          <span className="text-muted-2 select-none" aria-hidden>+</span>
+          <span className="text-muted">READ_SMS · RECEIVE_SMS</span>
+        </p>
+      </div>
+    </div>
+  )
+}
+
 export function ManifestInspector({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState<string>(manifestRows[0].name)
-  const rows = compact ? manifestRows.slice(0, 3) : manifestRows
+  if (compact) return <ManifestDiff />
   return (
     <div className="overflow-hidden rounded-2xl border border-hairline bg-card font-mono text-[12px]">
       <div className="flex items-center justify-between border-b border-hairline bg-canvas-2 px-3 py-2 text-muted-2">
         <span>AndroidManifest.xml · merged</span>
-        {!compact && <span className="hidden sm:inline">com.claybird.smsspace</span>}
+        <span className="hidden sm:inline">com.claybird.smsspace</span>
       </div>
       <ul>
-        {rows.map((row) => {
-          const expanded = !compact && open === row.name
+        {manifestRows.map((row) => {
+          const expanded = open === row.name
           return (
             <li key={row.name} className="border-b border-hairline last:border-0">
               <button
                 type="button"
-                disabled={compact}
                 onClick={() => setOpen(row.name)}
-                aria-expanded={compact ? undefined : expanded}
-                className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left enabled:hover:bg-canvas-2"
+                aria-expanded={expanded}
+                className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors duration-200 hover:bg-canvas-2"
               >
-                <span className={`min-w-0 break-words ${row.state === 'absent' ? 'text-muted-2 line-through decoration-1' : 'text-ink-2'}`}>
+                <span className={`min-w-0 ${row.state === 'absent' ? 'text-muted-2 line-through decoration-1' : 'text-ink-2'}`}>
                   {row.name}
                 </span>
                 <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold tracking-wide ${STATE_STYLE[row.state]}`}>

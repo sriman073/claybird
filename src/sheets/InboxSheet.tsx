@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Copy, Inbox, KeyRound, Receipt } from 'lucide-react'
 import { PhoneFrame, SheetOverview, StatCard } from '../components/ui'
 import { inboxMessages, type DemoMessage, type InboxTab } from '../data/demo'
 import { copyText } from '../lib/clipboard'
 import { useToast } from '../lib/toast'
+import { EASE } from '../lib/motion'
 
 const TABS: { id: InboxTab; label: string; icon: typeof Inbox }[] = [
   { id: 'inbox', label: 'Inbox', icon: Inbox },
@@ -37,12 +38,14 @@ export function SmsSpacePhone({ compact = false }: { compact?: boolean }) {
     )
   }
 
+  const pillId = useId()
+
   return (
-    <PhoneFrame className={compact ? 'max-w-[270px]' : ''}>
+    <PhoneFrame width={compact ? 272 : 300}>
       <div className="px-4 pt-1 pb-2">
         <p className="font-display text-[19px] font-semibold tracking-tight text-ink">Messages</p>
       </div>
-      <div className="flex gap-1.5 px-3 pb-2" role="tablist" aria-label="SMS Space demo views">
+      <div className="flex gap-1 px-3 pb-2" role="tablist" aria-label="SMS Space demo views">
         {TABS.map(({ id, label, icon: Icon }) => {
           const active = id === tab
           return (
@@ -52,56 +55,63 @@ export function SmsSpacePhone({ compact = false }: { compact?: boolean }) {
               role="tab"
               aria-selected={active}
               onClick={() => setTab(id)}
-              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors ${
-                active
-                  ? 'border-cobalt bg-cobalt text-white'
-                  : 'border-hairline bg-card text-muted hover:text-ink'
+              className={`relative inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors duration-200 ${
+                active ? 'text-white' : 'text-muted hover:text-ink'
               }`}
             >
-              <Icon className="size-3.5" aria-hidden />
-              {label}
+              {active && (
+                <motion.span
+                  layoutId={`inbox-pill-${pillId}`}
+                  className="absolute inset-0 rounded-full bg-cobalt"
+                  transition={reduced ? { duration: 0 } : { duration: 0.32, ease: EASE }}
+                  aria-hidden
+                />
+              )}
+              <Icon className="relative size-3.5" aria-hidden />
+              <span className="relative">{label}</span>
             </button>
           )
         })}
       </div>
-      <div className={`space-y-1.5 px-2.5 pb-3 ${compact ? 'min-h-[214px]' : 'min-h-[330px]'}`} role="tabpanel">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {list.map((m, index) => (
-            <motion.div
-              key={m.id}
-              layout={!reduced}
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22, delay: reduced ? 0 : index * 0.03 }}
-              className="rounded-2xl border border-hairline bg-card px-3 py-2.5"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <p className={`truncate text-[13px] text-ink ${m.unread ? 'font-semibold' : 'font-medium'}`}>{m.sender}</p>
-                <span className="shrink-0 font-mono text-[10px] text-muted-2">{m.time}</span>
-              </div>
-              <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-muted">{m.preview}</p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${CATEGORY_TINT[m.category]}`}>
-                  {m.category}
-                </span>
-                {m.due && (
-                  <span className="rounded-full bg-amber-soft px-2 py-0.5 text-[10px] font-semibold text-amber">{m.due}</span>
-                )}
-                {m.otp && (
-                  <button
-                    type="button"
-                    onClick={() => copyOtp(m.otp!)}
-                    className="ml-auto inline-flex items-center gap-1 rounded-full bg-cobalt px-2.5 py-1 font-mono text-[11px] font-semibold text-white transition-transform active:scale-95"
-                    aria-label={`Copy OTP ${m.otp}`}
-                  >
-                    <Copy className="size-3" aria-hidden />
-                    {m.otp}
-                  </button>
-                )}
-              </div>
-            </motion.div>
-          ))}
+      <div className={`border-t border-hairline ${compact ? 'min-h-[222px]' : 'min-h-[340px]'}`} role="tabpanel">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.ul
+            key={tab}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: EASE }}
+            className="divide-y divide-hairline"
+          >
+            {list.map((m) => (
+              <li key={m.id} className="px-4 py-2.5">
+                <div className="flex items-baseline justify-between gap-2">
+                  <p className={`truncate text-[13px] text-ink ${m.unread ? 'font-semibold' : 'font-medium'}`}>{m.sender}</p>
+                  <span className="shrink-0 font-mono text-[10px] text-muted-2">{m.time}</span>
+                </div>
+                <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-muted">{m.preview}</p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${CATEGORY_TINT[m.category]}`}>
+                    {m.category}
+                  </span>
+                  {m.due && (
+                    <span className="rounded-full bg-amber-soft px-2 py-0.5 text-[10px] font-semibold text-amber">{m.due}</span>
+                  )}
+                  {m.otp && (
+                    <button
+                      type="button"
+                      onClick={() => copyOtp(m.otp!)}
+                      className="ml-auto inline-flex items-center gap-1 rounded-full bg-cobalt px-2.5 py-1 font-mono text-[11px] font-semibold text-white transition-transform active:scale-95"
+                      aria-label={`Copy OTP ${m.otp}`}
+                    >
+                      <Copy className="size-3" aria-hidden />
+                      {m.otp}
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </motion.ul>
         </AnimatePresence>
       </div>
     </PhoneFrame>
@@ -129,7 +139,7 @@ export function InboxSheet() {
         ]}
       />
       <div className="grid gap-6 md:grid-cols-2 md:items-center">
-        <div className="rounded-3xl border border-hairline bg-canvas-2 p-5 md:p-8">
+        <div className="stage rounded-3xl border border-hairline p-5 md:p-8">
           <SmsSpacePhone />
           <p className="mt-4 text-center text-[13px] text-muted-2">Try the tabs and tap a code to copy it. Sample messages only.</p>
         </div>

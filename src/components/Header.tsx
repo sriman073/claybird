@@ -4,6 +4,7 @@ import { Menu, Package, X } from 'lucide-react'
 import { ClaybirdMark } from './ui'
 import { ThemeToggle } from './ThemeToggle'
 import { privacy, studio } from '../data/studio'
+import { EASE } from '../lib/motion'
 
 const NAV = [
   { href: '#apps', label: 'Apps' },
@@ -83,7 +84,7 @@ export function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.24, ease: EASE }}
             className="overflow-hidden border-t border-hairline bg-canvas lg:hidden"
           >
             <div className="mx-auto grid w-[min(1200px,calc(100%-32px))] gap-1 py-3">

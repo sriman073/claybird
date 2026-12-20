@@ -126,16 +126,17 @@ export function SheetOverview({
   )
 }
 
-/** A soft Android phone frame for the SMS Space demos. */
-export function PhoneFrame({ children, className = '' }: { children: ReactNode; className?: string }) {
+/** A crisp Android phone frame for the SMS Space demos: one bezel, one screen, a punch-hole camera. */
+export function PhoneFrame({ children, width = 300, className = '' }: { children: ReactNode; width?: number; className?: string }) {
   return (
     <div
-      className={`relative mx-auto w-full max-w-[300px] rounded-[38px] border border-hairline-strong bg-card p-2 shadow-card ${className}`}
+      className={`relative mx-auto w-full rounded-[38px] border border-hairline-strong bg-card p-[6px] shadow-card ${className}`}
+      style={{ maxWidth: width }}
     >
-      <div className="relative overflow-hidden rounded-[30px] bg-canvas-2">
-        <div className="flex items-center justify-between px-5 pt-3 pb-1 font-mono text-[10px] text-muted-2" aria-hidden>
+      <div className="relative overflow-hidden rounded-[32px] bg-canvas">
+        <div className="relative flex items-center justify-between px-5 pt-3 pb-1 font-mono text-[10px] text-muted-2" aria-hidden>
           <span>9:41</span>
-          <span className="h-3.5 w-3.5 rounded-full bg-ink/80" />
+          <span className="absolute top-2.5 left-1/2 size-[9px] -translate-x-1/2 rounded-full bg-ink" />
           <span>82%</span>
         </div>
         {children}

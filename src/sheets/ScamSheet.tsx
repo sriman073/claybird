@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { AlertTriangle, ShieldCheck, ShieldAlert } from 'lucide-react'
 import { Chip, SheetOverview, StatCard } from '../components/ui'
+import { EASE } from '../lib/motion'
 import { brandNames, circleCodes, operatorCodes, sampleSenders, suffixMeaning, type SampleSender } from '../data/demo'
 
 const SCAM_TEXT = 'Dear customer, your bank KYC expires today. Install the update now or your account will be blocked:'
@@ -70,16 +71,62 @@ function Decoded({ sender }: { sender: SampleSender }) {
   )
 }
 
+const MINI: Record<string, { body: string; tag?: string; tint?: string }> = {
+  govind: { body: 'Your PAN is linked with Aadhaar. No action is needed from you.', tag: 'Govt · Verified', tint: 'bg-success-soft text-success' },
+  hdfc: { body: '₹2,450.00 debited from A/c XX4821 to UPI/Swiggy on 19-12-26.', tag: 'Transactional', tint: 'bg-cobalt-soft text-cobalt-text' },
+  jio: { body: 'Your Jio plan renews on 24 Dec. Data left today: 1.2 GB.', tag: 'Service', tint: 'bg-indigo-soft text-indigo-text' },
+  zomato: { body: 'Flat 40% off on your next 3 orders. Tap to see restaurants near you.', tag: 'Promo · Silent', tint: 'bg-amber-soft text-amber' },
+}
+
+/** The bento card view: one small SMS that changes with the chosen header. */
+function MiniMessage({ sender }: { sender: SampleSender }) {
+  const scam = sender.kind === 'scam'
+  const mini = MINI[sender.id]
+  const brand = scam ? null : brandNames[sender.raw.split('-')[1]]
+  return (
+    <div className="overflow-hidden rounded-2xl border border-hairline bg-card">
+      <div className="px-4 pt-3 pb-3.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="truncate font-mono text-[12px] font-semibold text-ink">{sender.raw}</p>
+          <span className="shrink-0 font-mono text-[10px] text-muted-2">9:41</span>
+        </div>
+        {brand && <p className="text-[11px] text-muted-2">{brand}</p>}
+        <p className="mt-2 text-[13px] leading-snug text-ink-2">
+          {scam ? (
+            <>
+              Your bank KYC expires today. Install the update or your account will be blocked:{' '}
+              <span className="font-mono text-[11px] break-all text-danger line-through decoration-1">KYC_Update.apk</span>
+            </>
+          ) : (
+            mini.body
+          )}
+        </p>
+        {!scam && mini.tag && (
+          <span className={`mt-2.5 inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${mini.tint}`}>{mini.tag}</span>
+        )}
+      </div>
+      {scam && (
+        <p className="flex items-center gap-2 border-t border-danger/25 bg-danger-soft px-4 py-2 text-[12px] font-semibold text-danger">
+          <ShieldAlert className="size-4 shrink-0" aria-hidden />
+          Link Neutralized · Phishing Risk
+        </p>
+      )}
+    </div>
+  )
+}
+
 export function HeaderPlayground({ compact = false }: { compact?: boolean }) {
   const [selected, setSelected] = useState(sampleSenders[0].id)
   const reduced = useReducedMotion()
+  const pillId = useId()
   const sender = sampleSenders.find((s) => s.id === selected)!
   const list = compact ? sampleSenders.filter((s) => s.id !== 'jio') : sampleSenders
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Sample SMS senders">
+      <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Sample SMS senders">
         {list.map((s) => {
           const active = s.id === selected
+          const scam = s.kind === 'scam'
           return (
             <button
               key={s.id}
@@ -87,45 +134,40 @@ export function HeaderPlayground({ compact = false }: { compact?: boolean }) {
               role="radio"
               aria-checked={active}
               onClick={() => setSelected(s.id)}
-              className={`rounded-xl border px-2.5 py-1.5 font-mono text-[12px] transition-colors ${
+              className={`relative rounded-lg border px-2.5 py-1.5 font-mono text-[12px] transition-colors duration-200 ${
                 active
-                  ? s.kind === 'scam'
-                    ? 'border-danger bg-danger-soft text-danger'
-                    : 'border-indigo bg-indigo-soft text-indigo-text'
-                  : 'border-hairline bg-card text-muted hover:border-hairline-strong hover:text-ink'
+                  ? scam
+                    ? 'border-transparent text-danger'
+                    : 'border-transparent text-indigo-text'
+                  : 'border-hairline text-muted hover:border-hairline-strong hover:text-ink'
               }`}
             >
-              {s.raw}
+              {active && (
+                <motion.span
+                  layoutId={`dlt-pill-${pillId}`}
+                  className={`absolute -inset-px rounded-lg border ${scam ? 'border-danger/50 bg-danger-soft' : 'border-indigo/40 bg-indigo-soft'}`}
+                  transition={reduced ? { duration: 0 } : { duration: 0.32, ease: EASE }}
+                  aria-hidden
+                />
+              )}
+              <span className="relative whitespace-nowrap">{s.raw}</span>
             </button>
           )
         })}
       </div>
-      {!compact && (
-        <div className="mt-5 min-h-[230px]" aria-live="polite">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={sender.id}
-              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-            >
-              <Decoded sender={sender} />
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      )}
-      {compact && (
-        <p className="mt-3 font-mono text-[12px] text-muted" aria-live="polite">
-          {sender.kind === 'scam' ? (
-            <span className="text-danger">→ Personal number posing as a bank. Link disabled.</span>
-          ) : (
-            <>
-              → {brandNames[sender.raw.split('-')[1]]} · <span className="text-indigo-text">{suffixMeaning[sender.raw.split('-')[2]].label}</span>
-            </>
-          )}
-        </p>
-      )}
+      <div className={compact ? 'mt-4' : 'mt-5 min-h-[230px]'} aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={sender.id}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.24, ease: EASE }}
+          >
+            {compact ? <MiniMessage sender={sender} /> : <Decoded sender={sender} />}
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </div>
   )
 }
@@ -151,7 +193,7 @@ export function ScamSheet() {
           'Warns only. It never deletes a message for you.',
         ]}
       />
-      <div className="rounded-3xl border border-hairline bg-canvas-2 p-5 md:p-8">
+      <div className="stage rounded-3xl border border-hairline p-5 md:p-8">
         <p className="mb-3 text-[13px] text-muted-2">Pick a sample sender:</p>
         <HeaderPlayground />
       </div>

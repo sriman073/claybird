@@ -28,14 +28,14 @@ export function WandrlySheet() {
           { icon: Map, title: 'Drive as a convoy', body: 'See where each car is on one map during the drive.' },
           { icon: Receipt, title: 'Split without fuss', body: 'Add a bill once and see who owes whom.' },
         ].map(({ icon: Icon, title, body }) => (
-          <div key={title} className="rounded-2xl border border-hairline bg-canvas-2 p-5">
+          <div key={title} className="rounded-2xl border border-hairline bg-card p-5">
             <Icon className="size-5 text-indigo-text" aria-hidden />
             <p className="mt-3 font-display text-base font-semibold text-ink">{title}</p>
             <p className="mt-1 text-[14px] leading-relaxed text-muted">{body}</p>
           </div>
         ))}
       </div>
-      <div className="relative overflow-hidden rounded-3xl border border-hairline bg-indigo-soft p-6 md:p-8">
+      <div className="stage-clay relative overflow-hidden rounded-3xl border border-hairline p-6 md:p-8">
         <ClaybirdMark mono className="pointer-events-none absolute -right-6 -bottom-8 size-40 opacity-[0.12]" />
         <p className="font-mono text-[11px] tracking-[0.14em] text-indigo-text uppercase">A note from the studio</p>
         <div className="relative mt-3 max-w-2xl space-y-2 text-[16px] leading-relaxed text-ink-2">

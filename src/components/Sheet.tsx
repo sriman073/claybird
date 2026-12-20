@@ -2,6 +2,8 @@ import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { AnimatePresence, motion, useDragControls, useReducedMotion, type PanInfo } from 'motion/react'
 import { X } from 'lucide-react'
 import { useMediaQuery } from '../lib/useMediaQuery'
+import { OverlayScrollbar } from './OverlayScrollbar'
+import { EASE } from '../lib/motion'
 
 interface SheetProps {
   open: boolean
@@ -15,8 +17,7 @@ const FOCUSABLE =
 
 /**
  * Bottom sheet. On screens 768px and wider it rises as a centred, rounded panel; below that it is a
- * full-width drawer with a grab handle that can be dragged down to close. Locks page scroll without a
- * layout shift (the page reserves its scrollbar gutter), traps focus, closes on Esc or a backdrop
+ * full-width drawer with a grab handle that can be dragged down to close. Locks page scroll, traps focus, closes on Esc or a backdrop
  * click, and gives focus back to whatever opened it.
  */
 export function Sheet({ open, onClose, title, children }: SheetProps) {
@@ -26,6 +27,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   const returnFocus = useRef<HTMLElement | null>(null)
   const dragControls = useDragControls()
+  const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!open) return
@@ -90,7 +92,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0.12 : 0.24 }}
+            transition={{ duration: reduced ? 0.12 : 0.28, ease: EASE }}
             onClick={onClose}
             aria-hidden
           />
@@ -134,14 +136,20 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
                   type="button"
                   onClick={onClose}
                   onPointerDown={(event) => event.stopPropagation()}
-                  className="grid size-9 shrink-0 place-items-center rounded-[10px] border border-hairline bg-card text-muted transition-colors hover:border-hairline-strong hover:text-ink"
+                  className="grid size-9 shrink-0 place-items-center rounded-full border border-hairline bg-card text-muted transition-colors duration-200 hover:border-hairline-strong hover:text-ink"
                   aria-label="Close"
                 >
                   <X className="size-[18px]" aria-hidden />
                 </button>
               </div>
-              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-8 md:pt-7 md:pb-9">
-                {children}
+              <div className="relative min-h-0 flex-1">
+                <div
+                  ref={scrollRef}
+                  className="os-host h-full overflow-y-auto overscroll-contain px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-8 md:pt-7 md:pb-9"
+                >
+                  {children}
+                </div>
+                <OverlayScrollbar target={scrollRef} className="overlay-rail--inset" />
               </div>
             </motion.div>
           </div>

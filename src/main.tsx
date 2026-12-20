@@ -9,6 +9,8 @@ const root = document.getElementById('root')!
 // The page ships readable static content inside #root for visitors without JavaScript.
 root.replaceChildren()
 root.removeAttribute('data-static')
+// Lets the CSS hide native scrollbars on mouse and trackpad devices; the app draws its own.
+document.documentElement.classList.add('os-on')
 
 createRoot(root).render(
   <StrictMode>

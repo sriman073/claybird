@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Plus } from 'lucide-react'
 import { SectionHeading } from './ui'
 import { privacy, studio } from '../data/studio'
+import { EASE } from '../lib/motion'
 
 const FAQS = [
   {
@@ -55,7 +56,7 @@ function FaqRow({ q, a, open, onToggle }: { q: string; a: string; open: boolean;
             initial={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
             animate={reduced ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
             exit={reduced ? { opacity: 0 } : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.28, ease: EASE }}
             className="overflow-hidden"
           >
             <p className="max-w-3xl pb-6 text-[15px] leading-relaxed text-muted">{a}</p>

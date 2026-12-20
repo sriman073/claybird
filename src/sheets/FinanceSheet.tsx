@@ -1,4 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { EASE } from '../lib/motion'
 import { FileSpreadsheet, FileText, Lock } from 'lucide-react'
 import { SheetOverview, StatCard } from '../components/ui'
 import { formatInr, spendCategories, transactions } from '../data/demo'
@@ -6,7 +8,15 @@ import { formatInr, spendCategories, transactions } from '../data/demo'
 const TOTAL = spendCategories.reduce((sum, c) => sum + c.amount, 0)
 
 /** Donut chart of the sample month. Hover, focus or tap a slice to see it in the centre. */
-export function SpendDonut({ size = 220, interactive = true }: { size?: number; interactive?: boolean }) {
+export function SpendDonut({
+  size = 220,
+  interactive = true,
+  legend = interactive,
+}: {
+  size?: number
+  interactive?: boolean
+  legend?: boolean
+}) {
   const [active, setActive] = useState<string | null>(null)
   const stroke = size * 0.13
   const radius = size / 2 - stroke / 2 - 2
@@ -43,7 +53,7 @@ export function SpendDonut({ size = 220, interactive = true }: { size?: number; 
               strokeDashoffset={-arc.offset}
               strokeLinecap="butt"
               opacity={active && active !== arc.id ? 0.35 : 1}
-              style={{ transition: 'opacity 160ms ease, stroke-width 160ms ease' }}
+              style={{ transition: 'opacity 200ms cubic-bezier(0.22,1,0.36,1), stroke-width 200ms cubic-bezier(0.22,1,0.36,1)', cursor: interactive ? 'pointer' : undefined }}
               onMouseEnter={interactive ? () => setActive(arc.id) : undefined}
               onMouseLeave={interactive ? () => setActive(null) : undefined}
               onClick={interactive ? () => setActive((prev) => (prev === arc.id ? null : arc.id)) : undefined}
@@ -51,10 +61,10 @@ export function SpendDonut({ size = 220, interactive = true }: { size?: number; 
           ))}
         </svg>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center" aria-live="polite">
-          {size >= 160 ? (
-            <div className="max-w-[60%]">
+          {size >= 150 ? (
+            <div className="max-w-[62%]">
               <p className="text-[11px] leading-tight font-medium tracking-wide text-muted-2 uppercase">{current ? current.name : 'December'}</p>
-              <p className="font-display text-2xl font-semibold tracking-tight text-ink tabular">
+              <p className={`font-display font-semibold tracking-tight text-ink tabular ${size >= 200 ? 'text-2xl' : 'text-xl'}`}>
                 {formatInr(current ? current.amount : TOTAL)}
               </p>
               <p className="text-[11px] text-muted-2 tabular">
@@ -69,7 +79,7 @@ export function SpendDonut({ size = 220, interactive = true }: { size?: number; 
           )}
         </div>
       </div>
-      {interactive && (
+      {legend && (
         <ul className="grid w-full grid-cols-2 gap-1.5">
           {spendCategories.map((c) => (
             <li key={c.id}>
@@ -97,6 +107,83 @@ export function SpendDonut({ size = 220, interactive = true }: { size?: number; 
 }
 
 type ExportView = 'pdf' | 'excel'
+type Format = 'PDF' | 'XLSX' | 'CSV'
+
+/** Bento view: the three export formats, previewed as the file you would get. */
+export function ExportFormats() {
+  const [format, setFormat] = useState<Format>('PDF')
+  const reduced = useReducedMotion()
+  const pillId = useId()
+  return (
+    <div className="min-w-0">
+      <div className="inline-flex rounded-full border border-hairline bg-card p-0.5" role="radiogroup" aria-label="Export format">
+        {(['PDF', 'XLSX', 'CSV'] as const).map((f) => (
+          <button
+            key={f}
+            type="button"
+            role="radio"
+            aria-checked={format === f}
+            onClick={() => setFormat(f)}
+            className={`relative rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-colors duration-200 ${
+              format === f ? 'text-on-indigo' : 'text-muted hover:text-ink'
+            }`}
+          >
+            {format === f && (
+              <motion.span
+                layoutId={`format-pill-${pillId}`}
+                className="absolute inset-0 rounded-full bg-indigo"
+                transition={reduced ? { duration: 0 } : { duration: 0.32, ease: EASE }}
+                aria-hidden
+              />
+            )}
+            <span className="relative">{f}</span>
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 h-[118px] overflow-hidden rounded-xl border border-hairline bg-card p-3" aria-live="polite">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={format}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: EASE }}
+          >
+            {format === 'PDF' && (
+              <>
+                <p className="font-mono text-[11px] text-muted-2">statement-dec-2026.pdf</p>
+                <p className="mt-1.5 text-[13px] font-semibold text-ink">Expense statement</p>
+                <p className="text-[12px] text-muted">Donut chart, category totals and every transaction.</p>
+                <div className="mt-2 flex gap-1" aria-hidden>
+                  {spendCategories.map((c) => (
+                    <span key={c.id} className="h-1.5 rounded-full" style={{ background: c.color, flexGrow: c.amount }} />
+                  ))}
+                </div>
+              </>
+            )}
+            {format === 'XLSX' && (
+              <>
+                <p className="font-mono text-[11px] text-muted-2">ledger-dec-2026.xlsx</p>
+                <p className="mt-1.5 truncate font-mono text-[11px] text-success">=SUMIF(C:C,"Food",D:D)</p>
+                <ul className="mt-1.5 space-y-0.5 text-[12px] text-muted">
+                  <li>Dashboard</li>
+                  <li>Category Summary</li>
+                  <li>Transactions</li>
+                </ul>
+              </>
+            )}
+            {format === 'CSV' && (
+              <pre className="font-mono text-[11px] leading-[1.55] whitespace-pre text-muted">
+                <span className="text-muted-2">date,merchant,amount</span>
+                {transactions.slice(0, 4).map((t) => `\n${t.date},${t.merchant},${t.amount}.00`).join('')}
+              </pre>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  )
+}
 type SheetTab = 'Dashboard' | 'Category Summary' | 'Transactions'
 
 function PdfPreview() {
@@ -233,6 +320,8 @@ function ExcelPreview() {
 
 export function FinanceSheet() {
   const [view, setView] = useState<ExportView>('pdf')
+  const reduced = useReducedMotion()
+  const pillId = useId()
   return (
     <div className="space-y-8">
       <SheetOverview
@@ -252,10 +341,10 @@ export function FinanceSheet() {
         ]}
       />
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="rounded-3xl border border-hairline bg-canvas-2 p-5 md:p-7">
+        <div className="stage rounded-3xl border border-hairline p-5 md:p-7">
           <SpendDonut />
         </div>
-        <div className="rounded-3xl border border-hairline bg-canvas-2 p-5 md:p-7">
+        <div className="stage rounded-3xl border border-hairline p-5 md:p-7">
           <div className="mb-4 inline-flex rounded-xl border border-hairline bg-card p-1" role="tablist" aria-label="Export format">
             {(
               [
@@ -269,12 +358,20 @@ export function FinanceSheet() {
                 role="tab"
                 aria-selected={view === id}
                 onClick={() => setView(id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
-                  view === id ? 'bg-indigo text-on-indigo' : 'text-muted hover:text-ink'
+                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
+                  view === id ? 'text-on-indigo' : 'text-muted hover:text-ink'
                 }`}
               >
-                <Icon className="size-4" aria-hidden />
-                {label}
+                {view === id && (
+                  <motion.span
+                    layoutId={`export-pill-${pillId}`}
+                    className="absolute inset-0 rounded-lg bg-indigo"
+                    transition={reduced ? { duration: 0 } : { duration: 0.32, ease: EASE }}
+                    aria-hidden
+                  />
+                )}
+                <Icon className="relative size-4" aria-hidden />
+                <span className="relative">{label}</span>
               </button>
             ))}
           </div>
