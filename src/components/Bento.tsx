@@ -62,7 +62,7 @@ function RouteStrip() {
   return (
     <div aria-hidden className="relative pt-1">
       <div className="absolute top-[13px] right-3 left-3 border-t-2 border-dashed border-hairline-strong" />
-      <div className="absolute top-[12px] left-3 h-[3px] w-[46%] rounded-full bg-indigo" />
+      <div className="absolute top-[12px] left-3 h-[3px] w-[28%] rounded-full bg-indigo" />
       <div className="relative flex justify-between">
         {stops.map((stop, i) => (
           <div key={stop} className="flex flex-col items-center gap-1.5">
@@ -71,7 +71,7 @@ function RouteStrip() {
           </div>
         ))}
       </div>
-      <span className="absolute top-[3px] left-[calc(46%-6px)] grid size-[22px] place-items-center rounded-full bg-coral text-white shadow-card">
+      <span className="absolute top-[3px] left-[calc(28%+1px)] grid size-[22px] place-items-center rounded-full bg-coral text-white shadow-card">
         <Car className="size-3" strokeWidth={2.5} />
       </span>
     </div>
