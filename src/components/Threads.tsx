@@ -20,8 +20,8 @@ function path(i: number) {
   const k = offset(i)
   const y0 = 470 + k * 250 // left edge: broad
   const c1 = 470 + k * 210
-  const c2 = 330 + k * 80
-  const waist = 345 + k * 58 // gentle waist
+  const c2 = 330 + k * 96
+  const waist = 345 + k * 74 // gentle waist
   const c4 = 470 + k * 250
   const y1 = 250 + k * 330 // right edge: fanned wide
   return `M -60 ${y0} C 300 ${c1}, 640 ${c2}, 940 ${waist} S 1300 ${c4}, 1500 ${y1}`

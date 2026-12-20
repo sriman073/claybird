@@ -2,6 +2,7 @@
  * Micro-tilt for `.tilt` cards. One delegated listener for the whole page eases each card toward
  * a small 3D lean (at most 1.75deg) and a 2px lift while a mouse or pen is over it, then eases it
  * back and clears the transform entirely, so text is never left on a composited layer at rest.
+ * It sets no will-change, so the browser can redraw text sharply once the lean settles.
  * Off for touch, coarse pointers and anyone who prefers reduced motion.
  */
 const MAX_DEG = 1.75
@@ -25,7 +26,6 @@ export function installTilt() {
       Math.abs(s.tx - s.x) < 0.01 && Math.abs(s.ty - s.y) < 0.01 && Math.abs(s.tl - s.lift) < 0.01
     if (settled && s.tl === 0) {
       card.style.transform = ''
-      card.style.willChange = ''
       s.x = s.y = s.lift = 0
       s.frame = 0
       return
@@ -38,7 +38,6 @@ export function installTilt() {
 
   const run = (card: HTMLElement, s: State) => {
     if (s.frame) return
-    card.style.willChange = 'transform'
     s.frame = requestAnimationFrame(() => step(card))
   }
 
