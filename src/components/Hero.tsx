@@ -36,6 +36,7 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
 
   return (
     <section id="top" className="relative isolate overflow-hidden" aria-labelledby="hero-title">
+      <Ribbon className="top-0 right-0 bottom-0 left-[38%] -z-10 [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,black_30%),linear-gradient(to_bottom,black_70%,transparent)] max-lg:left-0 max-lg:top-[40%]" />
       <div className="mx-auto grid w-[min(1200px,calc(100%-32px))] items-center gap-14 pt-14 pb-20 md:w-[min(1200px,calc(100%-48px))] lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-24 lg:pb-28">
         <div>
           <motion.p
@@ -50,7 +51,7 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
             className="mt-6 font-display text-[40px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-[52px] lg:text-[62px]"
           >
             <span className="text-ink">Calm apps that stay on your phone.</span>{' '}
-            <span className="text-muted-2">{smsSpace.name} is the first.</span>
+            <span className="text-muted-2">{smsSpace.name.replace(' ', '\u00a0')} is the first.</span>
           </motion.h1>
           <motion.p {...rise(0.12)} className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pretty text-muted md:text-lg">
             An SMS organizer for India that sorts OTPs, bank alerts, bills and offers, tracks what you spend and flags
@@ -81,7 +82,6 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
           aria-label="SMS Space inbox with a copied one-time code and a monthly spend summary"
           role="img"
         >
-          <Ribbon className="-inset-x-24 -inset-y-10 [mask-image:radial-gradient(70%_70%_at_55%_50%,black_45%,transparent_85%)]" />
           <motion.div style={{ y: deviceY }} className="absolute top-2 left-1/2 -translate-x-1/2">
             <AndroidFrame width={292}>
               <SmsSpaceInbox />
@@ -91,7 +91,7 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
           <motion.div
             style={{ y: otpY }}
             whileHover={reduced ? undefined : { y: -4 }}
-            className="absolute top-[118px] left-0 w-[214px] rounded-2xl border border-hairline bg-card p-3.5 shadow-float sm:-left-2"
+            className="absolute top-[118px] left-0 w-[220px] rounded-2xl border border-hairline bg-card p-3.5 shadow-float sm:-left-2 lg:-left-10"
           >
             <p className="text-[11px] font-medium text-muted-2">HDFC Bank · One-time code</p>
             <div className="mt-1.5 flex items-center justify-between gap-2">
@@ -101,19 +101,19 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
                 Copied
               </span>
             </div>
-            <p className="mt-1.5 text-[11px] text-muted">Auto-clears from the clipboard in 30 s</p>
+            <p className="mt-1.5 text-[11px] text-muted">Auto-clears in 30 s</p>
           </motion.div>
 
           <motion.div
             style={{ y: spendY }}
             whileHover={reduced ? undefined : { y: -4 }}
-            className="absolute right-0 bottom-[70px] flex w-[208px] items-center gap-3 rounded-2xl border border-hairline bg-card p-3.5 shadow-float sm:-right-2"
+            className="absolute right-0 bottom-[70px] flex w-[208px] items-center gap-3 rounded-2xl border border-hairline bg-card p-3.5 shadow-float sm:-right-2 lg:-right-10"
           >
             <MiniRing />
             <div className="min-w-0">
               <p className="text-[11px] font-medium text-muted-2">December spend</p>
               <p className="font-display text-[20px] leading-tight font-semibold tracking-tight text-ink tabular">₹{TOTAL.toLocaleString('en-IN')}</p>
-              <p className="text-[11px] text-muted tabular">Food {FOOD_SHARE}% · on this phone</p>
+              <p className="text-[11px] text-muted tabular">Food {FOOD_SHARE}% of spend</p>
             </div>
           </motion.div>
         </motion.div>

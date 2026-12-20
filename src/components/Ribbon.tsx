@@ -7,7 +7,7 @@ import { useId } from 'react'
 export function Ribbon({ className = '' }: { className?: string }) {
   const id = useId().replace(/:/g, '')
   return (
-    <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
+    <div className={`pointer-events-none absolute overflow-hidden ${className || 'inset-0'}`} aria-hidden>
       <svg
         viewBox="0 0 900 820"
         preserveAspectRatio="xMidYMid slice"
@@ -31,7 +31,7 @@ export function Ribbon({ className = '' }: { className?: string }) {
             <stop offset="1" stopColor="#ffffff" stopOpacity="0.15" />
           </linearGradient>
           <filter id={`${id}soft`} x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="5" />
+            <feGaussianBlur stdDeviation="1.6" />
           </filter>
           <filter id={`${id}grain`} x="0" y="0" width="100%" height="100%">
             <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" stitchTiles="stitch" />
