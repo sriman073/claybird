@@ -73,6 +73,13 @@ export function Highlights({ items }: { items: ReactNode[] }) {
 }
 
 type Tint = 'indigo' | 'cobalt' | 'success' | 'amber' | 'danger'
+const VALUE_TINTS: Record<Tint, string> = {
+  indigo: 'text-indigo-text',
+  cobalt: 'text-cobalt-text',
+  success: 'text-success',
+  amber: 'text-amber',
+  danger: 'text-danger',
+}
 const TINTS: Record<Tint, string> = {
   indigo: 'bg-indigo-soft text-indigo-text',
   cobalt: 'bg-cobalt-soft text-cobalt-text',
@@ -83,9 +90,9 @@ const TINTS: Record<Tint, string> = {
 
 export function StatCard({ value, label, tint = 'indigo' }: { value: ReactNode; label: string; tint?: Tint }) {
   return (
-    <div className={`rounded-2xl px-4 py-4 ${TINTS[tint]}`}>
-      <p className="font-display text-2xl font-semibold tracking-tight tabular">{value}</p>
-      <p className="mt-1 text-[13px] leading-snug text-ink-2/80">{label}</p>
+    <div className="rounded-2xl border border-hairline bg-card px-4 py-4 shadow-edge">
+      <p className={`font-display text-2xl font-semibold tracking-tight tabular ${VALUE_TINTS[tint]}`}>{value}</p>
+      <p className="mt-1 text-[13px] leading-snug text-muted">{label}</p>
     </div>
   )
 }

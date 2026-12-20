@@ -391,9 +391,9 @@ export function FinanceSheet() {
           </p>
         </div>
         <StatCard value="3" label="Excel sheets: Dashboard, Category Summary, Transactions" tint="success" />
-        <div className="rounded-2xl bg-indigo-soft px-4 py-4 text-indigo-text">
+        <div className="rounded-2xl border border-hairline bg-card px-4 py-4 text-indigo-text shadow-edge">
           <Lock className="size-5" aria-hidden />
-          <p className="mt-2 text-[13px] leading-snug text-ink-2/80">
+          <p className="mt-2 text-[13px] leading-snug text-muted">
             Shared copies are deleted from SMS Space after about an hour. The file you saved stays where you put it.
           </p>
         </div>
