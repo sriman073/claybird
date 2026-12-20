@@ -6,7 +6,7 @@ const SPEC = [
   { label: 'Network', badge: 'INTERNET · absent', body: 'The app never asks Android to go online. No servers, accounts or analytics, so there is nowhere for data to go.' },
   { label: 'Database', badge: 'SQLCipher · AES-256', body: 'Messages, categories and the ledger sit in an encrypted database on the phone.' },
   { label: 'Key', badge: 'Android Keystore', body: 'The database key is held by the phone’s Keystore, not written to storage.' },
-  { label: 'Backups', badge: 'PBKDF2 · 600k', body: 'A .smsbak file is sealed with your passphrase using AES-256-GCM. Claybird can’t open it.' },
+  { label: 'Backups', badge: 'PBKDF2 · 600k', body: 'A .smsbak file is sealed with your passphrase using AES\u2011256\u2011GCM. Claybird can’t open it.' },
   { label: 'Clipboard', badge: 'Auto-clear · 30 s', body: 'Copied codes are marked sensitive and cleared after thirty seconds.' },
   { label: 'Consent', badge: `DPDP Notice v${privacy.noticeVersion}`, body: 'Nothing is read before you agree. Withdraw or erase everything from Settings.' },
 ]
