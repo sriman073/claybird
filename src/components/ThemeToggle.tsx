@@ -27,8 +27,8 @@ export function ThemeToggle() {
             aria-label={label}
             title={label}
             onClick={() => setChoice(id)}
-            className={`relative grid size-8 place-items-center rounded-full transition-colors duration-200 ${
-              active ? 'text-indigo-text' : 'text-muted-2 hover:text-ink'
+            className={`group relative grid size-8 place-items-center rounded-full transition-[color,background-color,transform] duration-200 active:scale-[0.96] ${
+              active ? 'text-indigo-text' : 'text-muted-2 hover:bg-ink/[0.05] hover:text-ink dark:hover:bg-white/[0.08]'
             }`}
           >
             {active && (
@@ -39,7 +39,7 @@ export function ThemeToggle() {
                 aria-hidden
               />
             )}
-            <Icon className="relative size-4" aria-hidden />
+            <Icon className="relative size-4 transition-transform duration-300 group-hover:rotate-[-14deg] group-active:scale-90" aria-hidden />
           </button>
         )
       })}

@@ -3,12 +3,16 @@ import { AnimatePresence, motion, useDragControls, useReducedMotion, type PanInf
 import { X } from 'lucide-react'
 import { useMediaQuery } from '../lib/useMediaQuery'
 import { OverlayScrollbar } from './OverlayScrollbar'
+import { FramedIcon, type FrameTone } from './FramedIcon'
+import type { LucideIcon } from 'lucide-react'
 import { EASE } from '../lib/motion'
 
 interface SheetProps {
   open: boolean
   onClose: () => void
   title: string
+  icon?: LucideIcon
+  tone?: FrameTone
   children: ReactNode
 }
 
@@ -20,7 +24,7 @@ const FOCUSABLE =
  * full-width drawer with a grab handle that can be dragged down to close. Locks page scroll, traps focus, closes on Esc or a backdrop
  * click, and gives focus back to whatever opened it.
  */
-export function Sheet({ open, onClose, title, children }: SheetProps) {
+export function Sheet({ open, onClose, title, icon, tone = 'indigo', children }: SheetProps) {
   const desktop = useMediaQuery('(min-width: 768px)')
   const reduced = useReducedMotion()
   const titleId = useId()
@@ -130,14 +134,17 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
                 onPointerDown={desktop ? undefined : (event) => dragControls.start(event)}
                 style={desktop ? undefined : { touchAction: 'none' }}
               >
-                <h2 id={titleId} className="font-display text-lg font-semibold tracking-tight text-ink md:text-xl">
-                  {title}
-                </h2>
+                <div className="flex min-w-0 items-center gap-3">
+                  {icon && <FramedIcon icon={icon} tone={tone} />}
+                  <h2 id={titleId} className="truncate font-display text-lg font-semibold tracking-tight text-ink md:text-xl">
+                    {title}
+                  </h2>
+                </div>
                 <button
                   type="button"
                   onClick={onClose}
                   onPointerDown={(event) => event.stopPropagation()}
-                  className="grid size-9 shrink-0 place-items-center rounded-full border border-hairline bg-card text-muted transition-colors duration-200 hover:border-hairline-strong hover:text-ink"
+                  className="grid size-9 shrink-0 place-items-center rounded-full border border-hairline bg-card text-muted transition-[color,border-color,transform] duration-200 hover:border-hairline-strong hover:text-ink active:scale-[0.94]"
                   aria-label="Close"
                 >
                   <X className="size-[18px]" aria-hidden />

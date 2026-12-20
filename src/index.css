@@ -66,6 +66,8 @@
   --amber: #a35a00;
   --amber-soft: #fff3dc;
   --coral: #e5603f;
+  --clay-soft: #fdeee6;
+  --clay-text: #a4441d;
   --shadow-card: 0 1px 1px rgba(10, 37, 64, 0.04), 0 8px 24px -12px rgba(10, 37, 64, 0.14);
   --shadow-float: 0 1px 1px rgba(10, 37, 64, 0.05), 0 18px 40px -18px rgba(10, 37, 64, 0.32);
   --edge-light: inset 0 0 0 0 transparent;
@@ -104,6 +106,8 @@
   --amber: #ffc163;
   --amber-soft: #3a2a10;
   --coral: #ff8a6b;
+  --clay-soft: #36201a;
+  --clay-text: #ffa585;
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px -16px rgba(0, 0, 0, 0.6);
   --shadow-float: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 22px 44px -18px rgba(0, 0, 0, 0.75);
   --edge-light: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
@@ -144,6 +148,8 @@
   --color-amber: var(--amber);
   --color-amber-soft: var(--amber-soft);
   --color-coral: var(--coral);
+  --color-clay-soft: var(--clay-soft);
+  --color-clay-text: var(--clay-text);
 
   --shadow-card: var(--shadow-card);
   --shadow-sheet: var(--shadow-sheet);
@@ -238,52 +244,196 @@ body {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-/* Claybird ribbon: crisp ascending SVG bands that drift slowly. Transform-only animation. */
-.ribbon-drift {
-  animation: ribbon-drift 26s ease-in-out infinite alternate;
-  transform-origin: 70% 50%;
-  will-change: transform;
+/* Hero threads: hairline strands in an S-curve, with a few slow light pulses. */
+.threads {
+  --thread-opacity: 0.62;
+  --pulse-opacity: 0.9;
 }
-@keyframes ribbon-drift {
+.dark .threads {
+  --thread-opacity: 0.78;
+  --pulse-opacity: 1;
+}
+.threads .strand {
+  opacity: var(--thread-opacity);
+}
+.threads .pulse {
+  opacity: var(--pulse-opacity);
+  stroke-dasharray: 70 930;
+  animation: thread-pulse 9s linear infinite;
+}
+@keyframes thread-pulse {
   from {
-    transform: translate3d(-1.5%, 1%, 0) rotate(-1deg);
+    stroke-dashoffset: 1000;
   }
   to {
-    transform: translate3d(2%, -2%, 0) rotate(1.5deg);
+    stroke-dashoffset: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ribbon-drift {
-    animation: none !important;
+  .threads .pulse {
+    animation: none;
+    opacity: 0;
   }
 }
 
-/* A quiet stage behind product visuals: one tight indigo, cobalt and sky wash, no blobs. */
+/* Framed icons: a specular line along the top edge. */
+.framed {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 1px 2px rgba(10, 37, 64, 0.06);
+}
+.dark .framed {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Stages: atmospheric washes behind product visuals. Indigo, periwinkle and sky for SMS Space and
+   the studio; coral and warm clay for Wandrly. Wide and soft, never a dot. */
 .stage {
   background:
-    radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, #8c93f5 16%, transparent), transparent 60%),
-    radial-gradient(90% 80% at 10% 100%, color-mix(in srgb, #4fb8ef 12%, transparent), transparent 60%),
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #6e5ff2 15%, transparent), transparent 62%),
+    radial-gradient(90% 70% at 70% 0%, color-mix(in srgb, #8c93f5 14%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, #3fb8ec 12%, transparent), transparent 62%),
     var(--canvas-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 .dark .stage {
   background:
-    radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, #6e5ff2 18%, transparent), transparent 60%),
-    radial-gradient(90% 80% at 10% 100%, color-mix(in srgb, #1f6feb 14%, transparent), transparent 60%),
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #6e5ff2 24%, transparent), transparent 62%),
+    radial-gradient(90% 70% at 70% 0%, color-mix(in srgb, #8c93f5 12%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, #1f6feb 16%, transparent), transparent 62%),
     var(--canvas-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-
-/* Warm stage, kept for the studio and Wandrly only. */
 .stage-clay {
   background:
-    radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, #f0a77a 18%, transparent), transparent 60%),
-    radial-gradient(90% 80% at 10% 100%, color-mix(in srgb, #8c93f5 10%, transparent), transparent 60%),
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #f08a5d 18%, transparent), transparent 62%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, #e3a03c 14%, transparent), transparent 62%),
     var(--canvas-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 .dark .stage-clay {
   background:
-    radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, #e5603f 16%, transparent), transparent 60%),
-    radial-gradient(90% 80% at 10% 100%, color-mix(in srgb, #6e5ff2 10%, transparent), transparent 60%),
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #e5603f 20%, transparent), transparent 62%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, #e3a03c 12%, transparent), transparent 62%),
     var(--canvas-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@property --lumen {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@layer components {
+/* Frosted glass surface: translucent card colour, a light blur, a specular top edge, layered lift. */
+.glass {
+  background-color: color-mix(in srgb, var(--card) 75%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 1px 2px rgba(10, 37, 64, 0.05),
+    0 14px 34px -20px rgba(10, 37, 64, 0.24);
+}
+.dark .glass {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 18px 40px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* Light leak. At rest a calm wash hugs the top corner. On hover it blooms inward, a soft sheen
+   follows the pointer and the 1px edge nearest the pointer catches the light. main.tsx writes
+   --px/--py on pointer move with no React render; keyboard focus gets a centred bloom. */
+.lumen {
+  --mx: var(--px, 88%);
+  --my: var(--py, 0%);
+  --wash-a: 110 95 242;
+  --wash-b: 140 147 245;
+  --wash-c: 63 184 236;
+  --edge-rgb: 140 147 245;
+  --wash: 0.13;
+  --sheen: 0.18;
+  --edge-alpha: 0.9;
+  position: relative;
+  isolation: isolate;
+  transition: --lumen 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lumen[data-tone='clay'] {
+  --wash-a: 240 138 93;
+  --wash-b: 245 168 120;
+  --wash-c: 227 160 60;
+  --edge-rgb: 240 138 93;
+}
+.dark .lumen {
+  --wash: 0.2;
+  --sheen: 0.11;
+  --edge-alpha: 0.75;
+  --edge-rgb: 174 164 255;
+}
+.dark .lumen[data-tone='clay'] {
+  --edge-rgb: 255 165 133;
+}
+.lumen:hover,
+.lumen:focus-within {
+  --lumen: 1;
+}
+.lumen:focus-within:not(:hover) {
+  --mx: 50%;
+  --my: 45%;
+}
+.lumen::before,
+.lumen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.lumen::before {
+  background:
+    radial-gradient(
+      calc(240px + var(--lumen) * 90px) circle at var(--mx) var(--my),
+      rgb(var(--wash-b) / calc(var(--lumen) * var(--sheen))),
+      rgb(255 255 255 / calc(var(--lumen) * var(--sheen) * 0.35)) 35%,
+      transparent 70%
+    ),
+    radial-gradient(
+      calc(70% + var(--lumen) * 55%) calc(60% + var(--lumen) * 50%) at 100% 0%,
+      rgb(var(--wash-a) / calc(var(--wash) * (1 + var(--lumen) * 0.7))),
+      rgb(var(--wash-b) / calc(var(--wash) * 0.55 * (1 + var(--lumen)))) 42%,
+      transparent 78%
+    ),
+    radial-gradient(
+      70% 60% at 0% 100%,
+      rgb(var(--wash-c) / calc(var(--wash) * 0.45 * (1 + var(--lumen)))),
+      transparent 70%
+    );
+}
+.lumen::after {
+  padding: 1px;
+  background: radial-gradient(
+    200px circle at var(--mx) var(--my),
+    rgb(var(--edge-rgb) / calc(var(--lumen) * var(--edge-alpha))),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lumen {
+    transition: none;
+  }
+}
+
 }
 
 /* Overlay scrollbars. Native bars are hidden only once the app is running, on mouse/trackpad devices. */

@@ -15,7 +15,7 @@ export function SpendDonut({
 }: {
   size?: number
   interactive?: boolean
-  legend?: boolean
+  legend?: boolean | 'compact'
 }) {
   const [active, setActive] = useState<string | null>(null)
   const stroke = size * 0.13
@@ -79,7 +79,30 @@ export function SpendDonut({
           )}
         </div>
       </div>
-      {legend && (
+      {legend === 'compact' && (
+        <ul className="flex flex-wrap justify-center gap-x-1 gap-y-1">
+          {spendCategories.map((c) => (
+            <li key={c.id}>
+              <button
+                type="button"
+                onMouseEnter={() => setActive(c.id)}
+                onMouseLeave={() => setActive(null)}
+                onFocus={() => setActive(c.id)}
+                onBlur={() => setActive(null)}
+                onClick={() => setActive((prev) => (prev === c.id ? null : c.id))}
+                aria-pressed={active === c.id}
+                className={`flex items-center gap-1.5 rounded-full px-2 py-1 text-[11.5px] transition-colors duration-200 ${
+                  active === c.id ? 'bg-canvas-2 text-ink' : 'text-muted hover:text-ink'
+                }`}
+              >
+                <span className="size-2 shrink-0 rounded-full" style={{ background: c.color }} />
+                {c.name.split(' ')[0]}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {legend === true && (
         <ul className="grid w-full grid-cols-2 gap-1.5">
           {spendCategories.map((c) => (
             <li key={c.id}>
@@ -341,10 +364,10 @@ export function FinanceSheet() {
         ]}
       />
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="stage rounded-3xl border border-hairline p-5 md:p-7">
+        <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-7">
           <SpendDonut />
         </div>
-        <div className="stage rounded-3xl border border-hairline p-5 md:p-7">
+        <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-7">
           <div className="mb-4 inline-flex rounded-xl border border-hairline bg-card p-1" role="tablist" aria-label="Export format">
             {(
               [

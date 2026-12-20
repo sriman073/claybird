@@ -72,6 +72,7 @@ export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="relative scroll-mt-20 border-t border-hairline bg-canvas-2 py-20 md:py-28">
       <div className="mx-auto grid w-[min(1200px,calc(100%-32px))] gap-10 md:w-[min(1200px,calc(100%-48px))] lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="lg:sticky lg:top-24 lg:self-start">
         <SectionHeading
           id="faq-title"
           eyebrow="Questions"
@@ -86,6 +87,7 @@ export function Faq() {
             </>
           }
         />
+        </div>
         <div className="border-t border-hairline">
           {FAQS.map((item, index) => (
             <FaqRow key={item.q} {...item} open={open === index} onToggle={() => setOpen(open === index ? null : index)} />

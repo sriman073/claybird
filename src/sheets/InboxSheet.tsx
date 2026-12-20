@@ -139,7 +139,7 @@ export function InboxSheet() {
         ]}
       />
       <div className="grid gap-6 md:grid-cols-2 md:items-center">
-        <div className="stage rounded-3xl border border-hairline p-5 md:p-8">
+        <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-8">
           <SmsSpacePhone />
           <p className="mt-4 text-center text-[13px] text-muted-2">Try the tabs and tap a code to copy it. Sample messages only.</p>
         </div>

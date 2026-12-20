@@ -193,7 +193,7 @@ export function ScamSheet() {
           'Warns only. It never deletes a message for you.',
         ]}
       />
-      <div className="stage rounded-3xl border border-hairline p-5 md:p-8">
+      <div className="stage lumen rounded-3xl border border-hairline p-5 md:p-8">
         <p className="mb-3 text-[13px] text-muted-2">Pick a sample sender:</p>
         <HeaderPlayground />
       </div>

@@ -1,44 +1,78 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { ArrowRight, Copy, Package } from 'lucide-react'
-import { Ribbon } from './Ribbon'
-import { AndroidFrame, SmsSpaceInbox } from './Device'
-import { apps, studio } from '../data/studio'
-import { spendCategories } from '../data/demo'
+import { useEffect, useId, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { ArrowRight, Package, Plus, Route } from 'lucide-react'
+import { Threads } from './Threads'
+import { HeroStage } from './HeroStage'
+import { SmsSpaceIcon } from './ui'
+import { ROADMAP_SLOT, STUDIO_APPS, studio } from '../data/studio'
+import type { SheetId } from '../lib/sheets'
 import { EASE } from '../lib/motion'
 
-const TOTAL = spendCategories.reduce((sum, c) => sum + c.amount, 0)
-const FOOD = spendCategories[0]
-const FOOD_SHARE = Math.round((FOOD.amount / TOTAL) * 100)
-
-function MiniRing() {
-  const r = 15
-  const c = 2 * Math.PI * r
-  return (
-    <svg viewBox="0 0 40 40" className="size-10 -rotate-90" aria-hidden>
-      <circle cx="20" cy="20" r={r} fill="none" stroke="var(--canvas-3)" strokeWidth="6" />
-      <circle cx="20" cy="20" r={r} fill="none" stroke={FOOD.color} strokeWidth="6" strokeDasharray={`${(FOOD_SHARE / 100) * c} ${c}`} />
-    </svg>
-  )
+interface Slide {
+  id: string
+  pill: string
+  word: string
+  sheet: SheetId | null
 }
 
-export function Hero({ onExplore }: { onExplore: () => void }) {
+const SLIDES: Slide[] = [
+  ...STUDIO_APPS.map((a) => ({ id: a.id, pill: a.name, word: a.name, sheet: a.sheet })),
+  { id: ROADMAP_SLOT.id, pill: ROADMAP_SLOT.name, word: ROADMAP_SLOT.heroWord, sheet: null },
+]
+const CYCLE_MS = 4800
+
+function PillGlyph({ id }: { id: string }) {
+  if (id === 'sms-space') return <SmsSpaceIcon className="size-4 !rounded-[5px]" />
+  if (id === ROADMAP_SLOT.id) return <Plus className="size-3.5" aria-hidden />
+  return <Route className="size-3.5" aria-hidden />
+}
+
+export function Hero({ onOpen }: { onOpen: (id: SheetId) => void }) {
   const reduced = useReducedMotion()
-  const smsSpace = apps['sms-space']
+  const pillId = useId()
+  const [index, setIndex] = useState(0)
+  const [hovering, setHovering] = useState(false)
+  const [picked, setPicked] = useState(false)
+  const slide = SLIDES[index]
+
+  // Cycle gently until the visitor picks an app. Hover or focus pauses it; reduced motion turns it off.
+  useEffect(() => {
+    if (reduced || picked || hovering) return
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setIndex((i) => (i + 1) % SLIDES.length)
+    }, CYCLE_MS)
+    return () => window.clearInterval(timer)
+  }, [reduced, picked, hovering])
+
   const { scrollY } = useScroll()
   const deviceY = useTransform(scrollY, [0, 700], [0, reduced ? 0 : -16])
-  const otpY = useTransform(scrollY, [0, 700], [0, reduced ? 0 : -44])
-  const spendY = useTransform(scrollY, [0, 700], [0, reduced ? 0 : -76])
+  const nearY = useTransform(scrollY, [0, 700], [0, reduced ? 0 : -44])
+  const farY = useTransform(scrollY, [0, 700], [0, reduced ? 0 : -76])
 
   const rise = (delay: number) =>
-    reduced
-      ? {}
-      : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay, ease: EASE } }
+    reduced ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay, ease: EASE } }
+
+  const pick = (i: number) => {
+    setPicked(true)
+    setIndex(i)
+  }
+
+  const allWords = SLIDES.map((s) => s.word)
+  const spoken = `${allWords.slice(0, -1).join(', ')} and ${allWords[allWords.length - 1]}`
 
   return (
-    <section id="top" className="relative isolate overflow-hidden" aria-labelledby="hero-title">
-      <Ribbon className="top-0 right-0 bottom-0 left-[38%] -z-10 [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,black_30%),linear-gradient(to_bottom,black_70%,transparent)] max-lg:left-0 max-lg:top-[40%]" />
+    <section
+      id="top"
+      className="relative isolate overflow-hidden"
+      aria-labelledby="hero-title"
+      onPointerEnter={() => setHovering(true)}
+      onPointerLeave={() => setHovering(false)}
+      onFocusCapture={() => setHovering(true)}
+      onBlurCapture={() => setHovering(false)}
+    >
+      <Threads className="-z-10 [mask-composite:intersect] [mask-image:linear-gradient(to_right,rgba(0,0,0,0.4),black_55%),linear-gradient(to_bottom,black_78%,transparent)]" />
       <div className="mx-auto grid w-[min(1200px,calc(100%-32px))] items-center gap-14 pt-14 pb-20 md:w-[min(1200px,calc(100%-48px))] lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-24 lg:pb-28">
-        <div>
+        <div className="min-w-0">
           <motion.p
             {...rise(0)}
             className="border-l-2 border-indigo pl-3 font-mono text-[11px] font-medium tracking-[0.14em] text-muted uppercase"
@@ -48,29 +82,86 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
           <motion.h1
             {...rise(0.06)}
             id="hero-title"
-            className="mt-6 font-display text-[40px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-[52px] lg:text-[62px]"
+            className="mt-6 font-display text-[clamp(34px,4.5vw,60px)] leading-[1.06] font-semibold tracking-[-0.03em]"
           >
-            <span className="text-ink">Calm apps that stay on your phone.</span>{' '}
-            <span className="text-muted-2">{smsSpace.name.replace(' ', '\u00a0')} is the first.</span>
+            <span className="sr-only">Calm apps built for real life: {spoken}.</span>
+            <span aria-hidden className="block text-balance text-ink">
+              Calm apps built for real life:
+            </span>
+            <span aria-hidden className="relative block h-[1.2em] overflow-hidden">
+              <AnimatePresence initial={false} mode="popLayout">
+                <motion.span
+                  key={slide.word}
+                  className="absolute inset-x-0 top-0 block leading-[1.2] whitespace-nowrap text-indigo-text"
+                  initial={reduced ? { opacity: 0 } : { y: '100%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  exit={reduced ? { opacity: 0 } : { y: '-100%', opacity: 0 }}
+                  transition={{ duration: reduced ? 0.15 : 0.55, ease: EASE }}
+                >
+                  {slide.word}.
+                </motion.span>
+              </AnimatePresence>
+            </span>
           </motion.h1>
-          <motion.p {...rise(0.12)} className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pretty text-muted md:text-lg">
-            An SMS organizer for India that sorts OTPs, bank alerts, bills and offers, tracks what you spend and flags
-            scams. It has no internet permission, so your messages never leave the device.
+
+          <motion.div {...rise(0.1)} className="mt-6 inline-flex max-w-full flex-wrap gap-1 rounded-full border border-hairline bg-card p-1 shadow-edge" role="group" aria-label="Claybird apps">
+            {SLIDES.map((s, i) => {
+              const active = i === index
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => pick(i)}
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-[color,transform] duration-200 active:scale-[0.97] ${
+                    active ? 'text-on-indigo' : 'text-muted hover:text-ink'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId={`hero-pill-${pillId}`}
+                      className="absolute inset-0 rounded-full bg-indigo"
+                      transition={reduced ? { duration: 0 } : { duration: 0.36, ease: EASE }}
+                      aria-hidden
+                    />
+                  )}
+                  <span className="relative grid size-4 place-items-center">
+                    <PillGlyph id={s.id} />
+                  </span>
+                  <span className="relative">{s.pill}</span>
+                </button>
+              )
+            })}
+          </motion.div>
+
+          <motion.p {...rise(0.14)} className="mt-6 max-w-[34rem] text-[17px] leading-relaxed text-pretty text-muted md:text-lg">
+            {studio.name} is an independent studio in {studio.city}. We make Android apps that do one job well, ask only
+            for what they need and stay out of your way.
           </motion.p>
-          <motion.div {...rise(0.18)} className="mt-9 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onExplore}
-              className="group inline-flex items-center gap-2 rounded-full bg-indigo px-5 py-3 text-[15px] font-semibold text-on-indigo transition-colors duration-200 hover:bg-indigo-strong"
-            >
-              Explore {smsSpace.name}
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
-            </button>
+          <motion.div {...rise(0.18)} className="mt-8 flex flex-wrap items-center gap-3">
+            {slide.sheet ? (
+              <button
+                type="button"
+                onClick={() => slide.sheet && onOpen(slide.sheet)}
+                className="group inline-flex items-center gap-2 rounded-full bg-indigo px-5 py-3 text-[15px] font-semibold text-on-indigo transition-[background-color,transform] duration-200 hover:bg-indigo-strong active:scale-[0.97]"
+              >
+                Explore {slide.pill}
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+              </button>
+            ) : (
+              <a
+                href="#apps"
+                className="group inline-flex items-center gap-2 rounded-full bg-indigo px-5 py-3 text-[15px] font-semibold text-on-indigo transition-[background-color,transform] duration-200 hover:bg-indigo-strong active:scale-[0.97]"
+              >
+                See all apps
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+              </a>
+            )}
             <a
               href={studio.releasesUrl}
-              className="inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-card px-5 py-3 text-[15px] font-semibold text-ink transition-colors duration-200 hover:border-ink/30"
+              className="group inline-flex items-center gap-2 rounded-full border border-hairline-strong bg-card px-5 py-3 text-[15px] font-semibold text-ink transition-[border-color,transform] duration-200 hover:border-ink/30 active:scale-[0.97]"
             >
-              <Package className="size-4" aria-hidden />
+              <Package className="size-4 transition-transform duration-200 group-hover:-rotate-6" aria-hidden />
               GitHub Releases
             </a>
           </motion.div>
@@ -79,43 +170,21 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
         <motion.div
           {...(reduced ? {} : { initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: 0.15, ease: EASE } })}
           className="relative mx-auto h-[600px] w-full max-w-[520px]"
-          aria-label="SMS Space inbox with a copied one-time code and a monthly spend summary"
           role="img"
+          aria-label={`${slide.pill}: a preview of the app with sample data`}
         >
-          <motion.div style={{ y: deviceY }} className="absolute top-2 left-1/2 -translate-x-1/2">
-            <AndroidFrame width={292}>
-              <SmsSpaceInbox />
-            </AndroidFrame>
-          </motion.div>
-
-          <motion.div
-            style={{ y: otpY }}
-            whileHover={reduced ? undefined : { y: -4 }}
-            className="absolute top-[118px] left-0 w-[220px] rounded-2xl border border-hairline bg-card p-3.5 shadow-float sm:-left-2 lg:-left-10"
-          >
-            <p className="text-[11px] font-medium text-muted-2">HDFC Bank · One-time code</p>
-            <div className="mt-1.5 flex items-center justify-between gap-2">
-              <span className="font-mono text-[22px] font-semibold tracking-[0.06em] text-ink tabular">482 913</span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-cobalt px-2 py-1 text-[11px] font-semibold text-white">
-                <Copy className="size-3" aria-hidden />
-                Copied
-              </span>
-            </div>
-            <p className="mt-1.5 text-[11px] text-muted">Auto-clears in 30 s</p>
-          </motion.div>
-
-          <motion.div
-            style={{ y: spendY }}
-            whileHover={reduced ? undefined : { y: -4 }}
-            className="absolute right-0 bottom-[70px] flex w-[208px] items-center gap-3 rounded-2xl border border-hairline bg-card p-3.5 shadow-float sm:-right-2 lg:-right-10"
-          >
-            <MiniRing />
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium text-muted-2">December spend</p>
-              <p className="font-display text-[20px] leading-tight font-semibold tracking-tight text-ink tabular">₹{TOTAL.toLocaleString('en-IN')}</p>
-              <p className="text-[11px] text-muted tabular">Food {FOOD_SHARE}% of spend</p>
-            </div>
-          </motion.div>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={slide.id}
+              className="absolute inset-0"
+              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10, scale: 0.985 }}
+              transition={{ duration: reduced ? 0.15 : 0.42, ease: EASE }}
+            >
+              <HeroStage id={slide.id} device={deviceY} near={nearY} far={farY} />
+            </motion.div>
+          </AnimatePresence>
         </motion.div>
       </div>
     </section>

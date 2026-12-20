@@ -1,6 +1,6 @@
 import { Copy, Mail } from 'lucide-react'
 import { ClaybirdMark } from './ui'
-import { privacy, studio } from '../data/studio'
+import { STUDIO_APPS, privacy, studio } from '../data/studio'
 import { copyText } from '../lib/clipboard'
 import { useToast } from '../lib/toast'
 
@@ -14,10 +14,7 @@ export function Footer() {
   const columns = [
     {
       title: 'Apps',
-      links: [
-        { label: 'SMS Space', href: '#sheet=inbox' },
-        { label: 'Wandrly', href: '#sheet=wandrly' },
-      ],
+      links: STUDIO_APPS.map((app) => ({ label: app.name, href: app.sheet ? `#sheet=${app.sheet}` : '#apps' })),
     },
     {
       title: 'Trust & Legal',
@@ -38,7 +35,7 @@ export function Footer() {
             <span className="font-display text-xl font-semibold tracking-tight text-ink">{studio.name}</span>
           </a>
           <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-muted">
-            An independent app studio in {studio.city}, making calm, offline-first apps.
+            An independent app studio in {studio.city}, making calm Android apps.
           </p>
         </div>
         {columns.map((col) => (

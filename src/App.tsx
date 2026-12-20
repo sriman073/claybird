@@ -17,14 +17,16 @@ import { FinanceSheet } from './sheets/FinanceSheet'
 import { ScamSheet } from './sheets/ScamSheet'
 import { PrivacySheet } from './sheets/PrivacySheet'
 import { WandrlySheet } from './sheets/WandrlySheet'
+import { Inbox, PieChart, Route, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react'
+import type { FrameTone } from './components/FramedIcon'
 import { sheetFromHash, writeSheetHash, type SheetId } from './lib/sheets'
 
-const SHEETS: Record<SheetId, { title: string; render: () => React.ReactNode }> = {
-  inbox: { title: 'Smart Inbox & 1-tap OTPs', render: () => <InboxSheet /> },
-  finance: { title: 'Offline finance, PDF & Excel', render: () => <FinanceSheet /> },
-  'scam-guard': { title: 'TRAI DLT decoder & Scam Guard', render: () => <ScamSheet /> },
-  'privacy-proof': { title: 'Zero internet & DPDP architecture', render: () => <PrivacySheet /> },
-  wandrly: { title: 'Also from Claybird', render: () => <WandrlySheet /> },
+const SHEETS: Record<SheetId, { title: string; icon: LucideIcon; tone: FrameTone; render: () => React.ReactNode }> = {
+  inbox: { title: 'Smart Inbox & 1-tap OTPs', icon: Inbox, tone: 'cobalt', render: () => <InboxSheet /> },
+  finance: { title: 'Offline finance, PDF & Excel', icon: PieChart, tone: 'indigo', render: () => <FinanceSheet /> },
+  'scam-guard': { title: 'TRAI DLT decoder & Scam Guard', icon: ShieldCheck, tone: 'success', render: () => <ScamSheet /> },
+  'privacy-proof': { title: 'Zero internet & DPDP architecture', icon: WifiOff, tone: 'indigo', render: () => <PrivacySheet /> },
+  wandrly: { title: 'Wandrly: road trips and fair splits', icon: Route, tone: 'clay', render: () => <WandrlySheet /> },
 }
 
 export default function App() {
@@ -86,7 +88,7 @@ export default function App() {
       >
         <Header />
         <main>
-          <Hero onExplore={() => open('inbox')} />
+          <Hero onOpen={open} />
           <TrustStrip />
           <Bento onOpen={open} />
           <PrivacyCraft />
@@ -96,7 +98,13 @@ export default function App() {
         <Footer />
       </motion.div>
       <OverlayScrollbar />
-      <Sheet open={sheet !== null} onClose={close} title={shown ? SHEETS[shown].title : ''}>
+      <Sheet
+        open={sheet !== null}
+        onClose={close}
+        title={shown ? SHEETS[shown].title : ''}
+        icon={shown ? SHEETS[shown].icon : undefined}
+        tone={shown ? SHEETS[shown].tone : undefined}
+      >
         {shown && SHEETS[shown].render()}
       </Sheet>
     </>

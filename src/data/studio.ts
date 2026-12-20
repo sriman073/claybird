@@ -1,15 +1,25 @@
 /**
  * Everything about the studio and its apps that is likely to change lives here.
- * To take an app live, change its `status` to 'live' and fill in `playUrl`.
+ *
+ * To add an app, append it to STUDIO_APPS. The hero switcher, the rotating headline, the app roster
+ * in #apps and the footer all read this list, so nothing else needs editing. To take an app live,
+ * set `status` to 'live' and fill in `playUrl`.
  */
+import type { SheetId } from '../lib/sheets'
 
-export type AppStatus = 'coming-soon' | 'live'
+export type AppStatus = 'live' | 'coming-soon' | 'in-progress' | 'planned'
 
 export interface StudioApp {
-  id: 'sms-space' | 'wandrly'
+  id: string
   name: string
+  /** One line for the roster badge, e.g. "Offline SMS & Expense Tracker". */
+  category: string
   tagline: string
   status: AppStatus
+  /** Which bottom sheet tells this app's story, if any. */
+  sheet: SheetId | null
+  /** Accent for framed icons and badges. Clay is kept for the studio and Wandrly. */
+  tone: 'indigo' | 'cobalt' | 'clay'
   playUrl: string | null
   releasesUrl: string | null
   privacyUrl: string | null
@@ -32,27 +42,56 @@ export const privacy = {
   effectiveDate: '20 December 2026',
 } as const
 
-export const apps: Record<StudioApp['id'], StudioApp> = {
-  'sms-space': {
+export const STUDIO_APPS: StudioApp[] = [
+  {
     id: 'sms-space',
     name: 'SMS Space',
+    category: 'Offline SMS & Expense Tracker',
     tagline: 'A calm, offline SMS organizer and expense tracker for Android, made for India.',
     status: 'coming-soon',
+    sheet: 'inbox',
+    tone: 'cobalt',
     playUrl: null,
     releasesUrl: studio.releasesUrl,
     privacyUrl: privacy.smsSpaceUrl,
   },
-  wandrly: {
+  {
     id: 'wandrly',
     name: 'Wandrly',
-    tagline: 'Plan group road trips together and split the costs fairly.',
-    status: 'coming-soon',
+    category: 'Group Road Trip & Expense Splitter',
+    tagline: 'Plan road trips together, drive as a convoy and split the costs fairly.',
+    status: 'in-progress',
+    sheet: 'wandrly',
+    tone: 'clay',
     playUrl: null,
     releasesUrl: null,
     privacyUrl: null,
   },
-}
+]
 
-export function statusLabel(app: StudioApp): string {
-  return app.status === 'live' ? 'Live on Google Play' : 'Coming soon'
+/** The open slot after the last app, shown in the hero switcher and the roster. */
+export const ROADMAP_SLOT = {
+  id: 'upcoming',
+  name: 'Upcoming',
+  title: 'More in the works',
+  /** How the rotating headline ends on this slot. */
+  heroWord: 'more on Google Play',
+  body: 'Each new Claybird app starts with one question: what does it really need from you?',
+} as const
+
+/** Kept for code that refers to an app by id. */
+export const apps = Object.fromEntries(STUDIO_APPS.map((a) => [a.id, a])) as Record<'sms-space' | 'wandrly', StudioApp> &
+  Record<string, StudioApp | undefined>
+
+export function statusLabel(app: Pick<StudioApp, 'status'>): string {
+  switch (app.status) {
+    case 'live':
+      return 'Live on Google Play'
+    case 'coming-soon':
+      return 'Coming soon'
+    case 'in-progress':
+      return 'In progress'
+    default:
+      return 'Planned'
+  }
 }
