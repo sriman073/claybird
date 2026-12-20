@@ -35,7 +35,8 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
     const root = document.documentElement
     const previous = root.style.overflow
     root.style.overflow = 'hidden'
-    const frame = requestAnimationFrame(() => panelRef.current?.focus({ preventScroll: true }))
+    // Focus the scrolling area so arrow keys, Page Down and Space scroll the sheet straight away.
+    const frame = requestAnimationFrame(() => (scrollRef.current ?? panelRef.current)?.focus({ preventScroll: true }))
     return () => {
       cancelAnimationFrame(frame)
       root.style.overflow = previous
@@ -63,7 +64,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
       const first = items[0]
       const last = items[items.length - 1]
       const active = document.activeElement
-      if (event.shiftKey && (active === first || active === panelRef.current)) {
+      if (event.shiftKey && (active === first || active === panelRef.current || active === scrollRef.current)) {
         event.preventDefault()
         last.focus()
       } else if (!event.shiftKey && active === last) {
@@ -145,7 +146,8 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
               <div className="relative min-h-0 flex-1">
                 <div
                   ref={scrollRef}
-                  className="os-host h-full overflow-y-auto overscroll-contain px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-8 md:pt-7 md:pb-9"
+                  tabIndex={-1}
+                  className="os-host h-full outline-none overflow-y-auto overscroll-contain px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-8 md:pt-7 md:pb-9"
                 >
                   {children}
                 </div>
