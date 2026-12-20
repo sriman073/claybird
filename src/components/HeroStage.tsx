@@ -113,8 +113,13 @@ export function HeroStage({
             <p className="text-[11px] font-medium text-muted-2">Settle up · 4 people</p>
             <Avatars />
           </div>
-          <p className="mt-1.5 font-display text-[20px] leading-tight font-semibold tracking-tight text-ink tabular">You owe Meera ₹1,169</p>
-          <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-emerald px-2 py-0.5 text-[11px] font-semibold text-white">Pay with UPI</p>
+          <div className="mt-1.5 flex items-end justify-between gap-2">
+            <div>
+              <p className="text-[11px] text-muted">You pay Meera</p>
+              <p className="font-display text-[20px] leading-tight font-semibold tracking-tight text-ink tabular">₹1,169</p>
+            </div>
+            <span className="rounded-full bg-emerald px-2 py-0.5 text-[11px] font-semibold text-white">Pay with UPI</span>
+          </div>
         </Floating>
         <Floating y={far} tone="emerald" className={`${RIGHT} flex items-center gap-3`}>
           <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-emerald text-[14px] font-bold text-white" aria-hidden>
@@ -125,8 +130,8 @@ export function HeroStage({
           </span>
           <div className="min-w-0">
             <p className="text-[11px] font-medium text-muted-2">Convoy · live map</p>
-            <p className="font-display text-[16px] leading-tight font-semibold tracking-tight text-ink">Aria stopped for petrol</p>
-            <p className="font-mono text-[10.5px] text-muted">52 km into today’s 148 km</p>
+            <p className="font-display text-[16px] leading-tight font-semibold tracking-tight text-ink">Aria · Stopped for petrol</p>
+            <p className="font-mono text-[10.5px] text-muted">52 of 148 km today</p>
           </div>
         </Floating>
       </>

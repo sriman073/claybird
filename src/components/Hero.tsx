@@ -30,9 +30,9 @@ const SLIDES: Slide[] = [
 ]
 const CYCLE_MS = 5200
 
-function PillGlyph({ id }: { id: string }) {
+function PillGlyph({ id, active }: { id: string; active: boolean }) {
   if (id === 'sms-space') return <SmsSpaceIcon className="size-4 !rounded-[5px]" />
-  if (id === 'wandrly') return <WandrlyIcon className="size-4 !rounded-[5px] ring-1 ring-white/40" />
+  if (id === 'wandrly') return <WandrlyIcon className={`size-4 !rounded-[5px] ${active ? 'ring-1 ring-white/50' : ''}`} />
   return <Plus className="size-3.5" aria-hidden />
 }
 
@@ -241,7 +241,7 @@ export function Hero() {
                     </motion.span>
                   )}
                   <span className="relative grid size-4 place-items-center">
-                    <PillGlyph id={s.id} />
+                    <PillGlyph id={s.id} active={active} />
                   </span>
                   <span className="relative">{s.pill}</span>
                 </button>

@@ -70,8 +70,8 @@ export const STUDIO_APPS: StudioApp[] = [
     id: 'wandrly',
     name: 'Wandrly',
     category: 'Group Road Trip Planner & Expense Splitter',
-    // Its own line, from the app's README and sign-in screen: "Plan together. Wander easy."
-    tagline: 'Plan the days, split the costs and drive together. Plan together, wander easy.',
+    // In its own words, from the app's sign-in screen.
+    tagline: 'Road trips with your people: plan the days, split the costs and drive together.',
     status: 'web',
     sheet: 'wandrly-plan',
     tone: 'emerald',
