@@ -6,9 +6,9 @@ import { useMediaQuery } from './lib/useMediaQuery'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { TrustStrip } from './components/TrustStrip'
-import { Bento } from './components/Bento'
-import { PrivacyCraft } from './components/PrivacyCraft'
-import { HowItWorks } from './components/HowItWorks'
+import { Apps } from './components/Apps'
+import { Studio } from './components/Studio'
+import { Principles } from './components/Principles'
 import { Faq } from './components/Faq'
 import { Footer } from './components/Footer'
 import { Sheet } from './components/Sheet'
@@ -16,8 +16,8 @@ import { InboxSheet } from './sheets/InboxSheet'
 import { FinanceSheet } from './sheets/FinanceSheet'
 import { ScamSheet } from './sheets/ScamSheet'
 import { PrivacySheet } from './sheets/PrivacySheet'
-import { WandrlySheet } from './sheets/WandrlySheet'
-import { Inbox, PieChart, Route, ShieldCheck, WifiOff, type LucideIcon } from 'lucide-react'
+import { WandrlyConvoySheet, WandrlyIdeasSheet, WandrlyPlanSheet, WandrlySplitSheet } from './sheets/wandrly/WandrlySheets'
+import { Inbox, Map, PieChart, Route, ShieldCheck, Sparkles, Wallet, WifiOff, type LucideIcon } from 'lucide-react'
 import type { FrameTone } from './components/FramedIcon'
 import { sheetFromHash, writeSheetHash, type SheetId } from './lib/sheets'
 
@@ -26,7 +26,10 @@ const SHEETS: Record<SheetId, { title: string; icon: LucideIcon; tone: FrameTone
   finance: { title: 'Offline finance, PDF & Excel', icon: PieChart, tone: 'indigo', render: () => <FinanceSheet /> },
   'scam-guard': { title: 'TRAI DLT decoder & Scam Guard', icon: ShieldCheck, tone: 'success', render: () => <ScamSheet /> },
   'privacy-proof': { title: 'Zero internet & DPDP architecture', icon: WifiOff, tone: 'indigo', render: () => <PrivacySheet /> },
-  wandrly: { title: 'Wandrly: road trips and fair splits', icon: Route, tone: 'clay', render: () => <WandrlySheet /> },
+  'wandrly-plan': { title: 'Wandrly · Plan the trip together', icon: Route, tone: 'emerald', render: () => <WandrlyPlanSheet /> },
+  'wandrly-convoy': { title: 'Wandrly · Live map & convoy', icon: Map, tone: 'emerald', render: () => <WandrlyConvoySheet /> },
+  'wandrly-split': { title: 'Wandrly · Split costs & settle up', icon: Wallet, tone: 'emerald', render: () => <WandrlySplitSheet /> },
+  'wandrly-ideas': { title: 'Wandrly · Plan with AI & route ideas', icon: Sparkles, tone: 'emerald', render: () => <WandrlyIdeasSheet /> },
 }
 
 export default function App() {
@@ -88,11 +91,11 @@ export default function App() {
       >
         <Header />
         <main>
-          <Hero onOpen={open} />
+          <Hero />
           <TrustStrip />
-          <Bento onOpen={open} />
-          <PrivacyCraft />
-          <HowItWorks />
+          <Apps onOpen={open} />
+          <Studio />
+          <Principles />
           <Faq />
         </main>
         <Footer />

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { motion, useReducedMotion, type MotionValue } from 'motion/react'
-import { Copy, Navigation, Package } from 'lucide-react'
+import { Copy, Fuel, Package } from 'lucide-react'
 import { AndroidFrame, SmsSpaceInbox, StudioShelf, WandrlyTrip } from './Device'
 import { STUDIO_APPS, studio } from '../data/studio'
 import { spendCategories } from '../data/demo'
@@ -22,7 +22,7 @@ function MiniRing() {
 
 const FLOAT = 'glass lumen absolute rounded-2xl border border-hairline p-3.5'
 
-function Floating({ y, className, tone, children }: { y: MotionValue<number>; className: string; tone?: 'clay'; children: ReactNode }) {
+function Floating({ y, className, tone, children }: { y: MotionValue<number>; className: string; tone?: 'emerald'; children: ReactNode }) {
   const reduced = useReducedMotion()
   return (
     <motion.div style={{ y }} data-tone={tone} whileHover={reduced ? undefined : { y: -4 }} className={`${FLOAT} ${className}`}>
@@ -31,12 +31,20 @@ function Floating({ y, className, tone, children }: { y: MotionValue<number>; cl
   )
 }
 
+/** The four people of Wandrly's own demo trip, "Goa Coastal Run". */
+export const WANDRLY_CREW = [
+  { name: 'You', initial: 'Y', color: '#06603F' },
+  { name: 'Meera', initial: 'M', color: '#2F6690' },
+  { name: 'Aria', initial: 'A', color: '#0A8A5C' },
+  { name: 'Kabir', initial: 'K', color: '#8A6A3B' },
+] as const
+
 function Avatars() {
   return (
     <span className="flex -space-x-1.5" aria-hidden>
-      {['#E5603F', '#6E5FF2', '#2C8DF0', '#34B3C9'].map((c, i) => (
-        <span key={c} className="grid size-5 place-items-center rounded-full border-2 border-card text-[9px] font-bold text-white" style={{ background: c }}>
-          {'YRAK'[i]}
+      {WANDRLY_CREW.map((p) => (
+        <span key={p.name} className="grid size-5 place-items-center rounded-full border-2 border-card text-[9px] font-bold text-white" style={{ background: p.color }}>
+          {p.initial}
         </span>
       ))}
     </span>
@@ -100,22 +108,25 @@ export function HeroStage({
         <Device y={device}>
           <WandrlyTrip />
         </Device>
-        <Floating y={near} tone="clay" className={LEFT}>
+        <Floating y={near} tone="emerald" className={LEFT}>
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-medium text-muted-2">Fuel, stays and food</p>
+            <p className="text-[11px] font-medium text-muted-2">Settle up · 4 people</p>
             <Avatars />
           </div>
-          <p className="mt-1.5 font-display text-[20px] leading-tight font-semibold tracking-tight text-ink tabular">₹4,850 / person</p>
-          <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success">Split settled</p>
+          <p className="mt-1.5 font-display text-[20px] leading-tight font-semibold tracking-tight text-ink tabular">You owe Meera ₹1,169</p>
+          <p className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-emerald px-2 py-0.5 text-[11px] font-semibold text-white">Pay with UPI</p>
         </Floating>
-        <Floating y={far} tone="clay" className={`${RIGHT} flex items-center gap-3`}>
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-clay-soft text-clay-text" aria-hidden>
-            <Navigation className="size-[18px]" />
+        <Floating y={far} tone="emerald" className={`${RIGHT} flex items-center gap-3`}>
+          <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-emerald text-[14px] font-bold text-white" aria-hidden>
+            A
+            <span className="absolute -right-0.5 -bottom-0.5 grid size-[18px] place-items-center rounded-full border-2 border-card bg-card text-emerald-text">
+              <Fuel className="size-2.5" />
+            </span>
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-medium text-muted-2">Next stop</p>
-            <p className="font-display text-[18px] leading-tight font-semibold tracking-tight text-ink">Hampi</p>
-            <p className="font-mono text-[10.5px] text-muted">Lunch at 1:30 PM</p>
+            <p className="text-[11px] font-medium text-muted-2">Convoy · live map</p>
+            <p className="font-display text-[16px] leading-tight font-semibold tracking-tight text-ink">Aria stopped for petrol</p>
+            <p className="font-mono text-[10.5px] text-muted">52 km into today’s 148 km</p>
           </div>
         </Floating>
       </>

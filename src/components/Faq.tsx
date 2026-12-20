@@ -2,28 +2,36 @@ import { useId, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Plus } from 'lucide-react'
 import { SectionHeading } from './ui'
-import { privacy, studio } from '../data/studio'
+import { apps, privacy, studio } from '../data/studio'
 import { EASE } from '../lib/motion'
 
 const FAQS = [
   {
-    q: 'How can it sort SMS with zero internet?',
+    q: 'What is Claybird?',
+    a: `An independent, one-person app studio in ${studio.city}. It makes apps for everyday problems, starting with SMS Space, an offline SMS organizer and expense tracker for Android, and Wandrly, a group road trip planner and expense splitter.`,
+  },
+  {
+    q: 'Are Claybird apps free? How is that sustainable?',
+    a: 'Both apps are free and carry no ads. The studio is small and self-funded, which keeps costs low. If a feature is ever paid, it will be optional, fair and low-cost, with the value first, and never ads or dark patterns.',
+  },
+  {
+    q: 'What’s coming next?',
+    a: 'SMS Space is getting ready for Google Play, and Wandrly’s Android app is in progress. The next app is in design; it will appear in the app switcher on this page when it ships.',
+  },
+  {
+    q: 'How does SMS Space sort SMS with zero internet?',
     a: 'It uses rules that live inside the app. TRAI sender headers say who sent a message and what kind it is, and patterns pick out OTPs, amounts, bills and links. All of that runs on your phone, so there is nothing to look up online.',
   },
   {
-    q: 'How do backups work without cloud sync?',
+    q: 'How do SMS Space backups work without cloud sync?',
     a: 'You export a .smsbak file and save it wherever you choose, such as your phone storage, a USB drive or a cloud folder you already use. The file is encrypted with your own passphrase before it leaves the app. Android cloud backup is turned off for app data, so nothing is copied without you.',
   },
   {
-    q: 'What about UPI spends under ₹500?',
-    a: 'From 1 January 2027, banks may stop sending SMS alerts for payments of ₹500 or less. SMS Space has an optional switch, off by default, that reads payment alerts from a fixed list of UPI and bank apps on your phone, so those payments still reach your ledger.',
+    q: 'Where can I try Wandrly?',
+    a: `Open ${apps.wandrly.webUrl?.replace('https://', '').replace(/\/$/, '')} in your browser and sign in with Google. It works as a web app you can install on your phone; the Android app is in progress.`,
   },
   {
-    q: 'Is it free?',
-    a: 'SMS Space has no ads, no subscriptions and no account. It cannot even reach a payment server, because it has no internet access. Google Play details will be on this page when it launches.',
-  },
-  {
-    q: 'Where should I download it from?',
+    q: 'Where should I download SMS Space from?',
     a: `Only from Google Play, once it is live, or from ${studio.name}'s GitHub Releases page. Copies from anywhere else could be changed.`,
   },
 ]
@@ -70,13 +78,13 @@ function FaqRow({ q, a, open, onToggle }: { q: string; a: string; open: boolean;
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative scroll-mt-20 border-t border-hairline bg-canvas-2 py-20 md:py-28">
+    <section id="faq" aria-labelledby="faq-title" className="relative scroll-mt-16 border-t border-hairline bg-canvas-2 py-20 md:py-28">
       <div className="mx-auto grid w-[min(1200px,calc(100%-32px))] gap-10 md:w-[min(1200px,calc(100%-48px))] lg:grid-cols-[0.8fr_1.2fr]">
         <div className="lg:sticky lg:top-24 lg:self-start">
         <SectionHeading
           id="faq-title"
           eyebrow="Questions"
-          title="Asked by people, and by Play reviewers."
+          title="About the studio, and the apps."
           lead={
             <>
               Something else? Write to{' '}

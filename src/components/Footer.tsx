@@ -1,6 +1,7 @@
-import { Copy, Mail } from 'lucide-react'
+import { ArrowUpRight, Copy, Mail } from 'lucide-react'
 import { ClaybirdMark } from './ui'
-import { STUDIO_APPS, privacy, studio } from '../data/studio'
+import { STUDIO_APPS, apps, privacy, studio, type AppId } from '../data/studio'
+import { appHash } from '../lib/appTab'
 import { copyText } from '../lib/clipboard'
 import { useToast } from '../lib/toast'
 
@@ -11,10 +12,21 @@ export function Footer() {
     toast(ok ? `Copied ${studio.email}` : `Couldn't copy here. The address is ${studio.email}`, ok ? 'success' : 'info')
   }
 
-  const columns = [
+  const columns: { title: string; links: { label: string; href: string; external?: boolean }[] }[] = [
     {
       title: 'Apps',
-      links: STUDIO_APPS.map((app) => ({ label: app.name, href: app.sheet ? `#sheet=${app.sheet}` : '#apps' })),
+      links: [
+        ...STUDIO_APPS.map((app) => ({ label: app.name, href: appHash(app.id as AppId) })),
+        ...(apps.wandrly.webUrl ? [{ label: 'Open Wandrly', href: apps.wandrly.webUrl, external: true }] : []),
+      ],
+    },
+    {
+      title: 'Studio',
+      links: [
+        { label: 'About Claybird', href: '#studio' },
+        { label: 'How we build', href: '#principles' },
+        { label: 'FAQ', href: '#faq' },
+      ],
     },
     {
       title: 'Trust & Legal',
@@ -28,14 +40,14 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-hairline bg-canvas">
-      <div className="mx-auto grid w-[min(1200px,calc(100%-32px))] gap-10 py-14 md:w-[min(1200px,calc(100%-48px))] md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="mx-auto grid w-[min(1200px,calc(100%-32px))] gap-10 py-14 md:w-[min(1200px,calc(100%-48px))] md:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_0.9fr_1fr_1.2fr]">
         <div>
           <a href="#top" className="inline-flex items-center gap-2.5" aria-label="Claybird, back to top">
             <ClaybirdMark className="size-9" />
             <span className="font-display text-xl font-semibold tracking-tight text-ink">{studio.name}</span>
           </a>
           <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-muted">
-            An independent app studio in {studio.city}, making calm Android apps.
+            An independent, one-person app studio in {studio.city}, making calm apps for everyday problems.
           </p>
         </div>
         {columns.map((col) => (
@@ -44,8 +56,18 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {col.links.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="text-[14px] text-ink-2 transition-colors hover:text-indigo-text">
+                  <a
+                    href={link.href}
+                    {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className="inline-flex items-center gap-1 text-[14px] text-ink-2 transition-colors hover:text-indigo-text"
+                  >
                     {link.label}
+                    {link.external && (
+                      <>
+                        <ArrowUpRight className="size-3.5" aria-hidden />
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </>
+                    )}
                   </a>
                 </li>
               ))}

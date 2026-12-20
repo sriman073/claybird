@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 
-export type FrameTone = 'indigo' | 'cobalt' | 'clay' | 'success' | 'danger' | 'neutral'
+export type FrameTone = 'indigo' | 'cobalt' | 'clay' | 'emerald' | 'success' | 'danger' | 'neutral'
 
 const TONE: Record<FrameTone, string> = {
   indigo: 'bg-indigo-soft text-indigo-text',
   cobalt: 'bg-cobalt-soft text-cobalt-text',
   clay: 'bg-clay-soft text-clay-text',
+  emerald: 'bg-emerald-soft text-emerald-text',
   success: 'bg-success-soft text-success',
   danger: 'bg-danger-soft text-danger',
   neutral: 'bg-canvas-2 text-ink-2',

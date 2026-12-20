@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
-import { BarChart3, Inbox, Map as MapIcon, Plus, Receipt, Route, Search, Tag, Users, Wallet } from 'lucide-react'
-import { ClaybirdMark, SmsSpaceIcon } from './ui'
+import { BarChart3, Bell, Car, Home, Inbox, Map as MapIcon, MessageCircle, Navigation, Plus, Receipt, Search, Tag, User, Wallet } from 'lucide-react'
+import { ClaybirdMark } from './ui'
+import { AppIcon } from './AppIcon'
+import { WandrlyWordmark } from './WandrlyIcon'
 import { FramedIcon } from './FramedIcon'
 import { STUDIO_APPS, statusLabel, ROADMAP_SLOT } from '../data/studio'
 
@@ -75,59 +77,85 @@ export function SmsSpaceInbox() {
   )
 }
 
-const STOPS = [
-  { place: 'Hyderabad', note: 'Sat 5:30 AM', done: true },
-  { place: 'Kurnool', note: 'Breakfast', done: true },
-  { place: 'Hampi', note: 'Lunch, 1:30 PM', done: false, next: true },
-  { place: 'Goa', note: 'Check-in, 7 PM', done: false },
-]
-
-/** Wandrly's trip screen: an abstract route map and the stop timeline. Sample data only. */
+/**
+ * Wandrly's home screen, drawn after its own demo (wandrly-demo.vercel.app): the trip on the road,
+ * the From/To progress line with the car, the three quick actions, today's spend and the next stop.
+ * Emerald is Wandrly's brand colour; the trip and the people are the demo's sample data.
+ */
 export function WandrlyTrip() {
   return (
-    <div className="pb-2">
-      <div className="px-5 pt-2 pb-3">
-        <p className="font-display text-[20px] font-semibold tracking-tight text-ink">Goa trip</p>
-        <p className="font-mono text-[10px] text-muted-2">HYD → GOA · 4 friends · 2 cars</p>
+    <div className="bg-canvas-2 pb-2">
+      <div className="flex items-center justify-between px-5 pt-2 pb-2.5">
+        <span className="text-emerald-text">
+          <WandrlyWordmark className="h-[22px] w-auto" />
+        </span>
+        <span className="relative grid size-7 place-items-center rounded-full bg-card text-ink-2 shadow-edge" aria-hidden>
+          <Bell className="size-3.5" />
+          <span className="absolute top-1 right-1.5 size-1.5 rounded-full bg-emerald" />
+        </span>
       </div>
-      <div className="relative mx-4 h-[150px] overflow-hidden rounded-2xl border border-hairline bg-canvas-2" aria-hidden>
-        <svg viewBox="0 0 260 150" className="absolute inset-0 size-full">
-          <g stroke="var(--hairline-strong)" strokeWidth="1" fill="none">
-            <path d="M0 40 H260 M0 95 H260 M70 0 V150 M180 0 V150" opacity="0.6" />
-          </g>
-          <path d="M 28 26 C 70 40, 80 70, 112 78 S 170 92, 196 104 S 226 126, 236 130" fill="none" stroke="var(--coral)" strokeWidth="3" strokeLinecap="round" />
-          <path d="M 28 26 C 70 40, 80 70, 112 78" fill="none" stroke="var(--coral)" strokeWidth="3" strokeLinecap="round" opacity="0.35" strokeDasharray="1 7" />
-          {[
-            [28, 26],
-            [112, 78],
-            [196, 104],
-            [236, 130],
-          ].map(([x, y], i) => (
-            <circle key={i} cx={x} cy={y} r={i === 2 ? 6 : 4.5} fill={i < 2 ? 'var(--coral)' : 'var(--card)'} stroke="var(--coral)" strokeWidth="2" />
-          ))}
-        </svg>
-        <span className="absolute top-2 right-2 rounded-full bg-card px-2 py-0.5 font-mono text-[9.5px] text-muted shadow-edge">Car 2 · 12 km behind</span>
+      <div className="mx-3 overflow-hidden rounded-[20px] border border-hairline bg-card shadow-card">
+        <div className="relative h-[92px] overflow-hidden bg-[linear-gradient(160deg,#0e8f86_0%,#0a8a5c_45%,#06603f_100%)]" aria-hidden>
+          <svg viewBox="0 0 280 92" className="absolute inset-0 size-full" preserveAspectRatio="none">
+            <path d="M0 62 C 50 50, 90 70, 140 60 S 230 46, 280 58 V92 H0 Z" fill="rgba(255,255,255,0.12)" />
+            <path d="M0 74 C 60 66, 110 84, 170 74 S 250 66, 280 72 V92 H0 Z" fill="rgba(255,255,255,0.16)" />
+          </svg>
+          <span className="absolute top-2.5 left-2.5 rounded-full bg-white/90 px-2 py-0.5 text-[9.5px] font-semibold text-[#0f1f18]">On the road · day 3 of 6</span>
+          <p className="absolute bottom-2 left-3 font-display text-[16px] font-semibold tracking-tight text-white">Goa Coastal Run</p>
+        </div>
+        <div className="px-3.5 pt-2.5 pb-3">
+          <div className="flex items-end justify-between gap-2 text-[9px] font-semibold tracking-[0.08em] text-muted-2 uppercase">
+            <span>From</span>
+            <span>To</span>
+          </div>
+          <div className="mt-0.5 flex items-center gap-2">
+            <span className="font-display text-[14px] font-semibold text-ink">Mumbai</span>
+            <span className="relative h-[3px] flex-1 rounded-full bg-canvas-3" aria-hidden>
+              <span className="absolute inset-y-0 left-0 w-[45%] rounded-full bg-emerald" />
+              <span className="absolute top-1/2 left-[45%] grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-emerald text-white">
+                <Car className="size-2.5" />
+              </span>
+            </span>
+            <span className="font-display text-[14px] font-semibold text-ink">Goa</span>
+          </div>
+          <p className="mt-1 text-[10px] text-muted">18 Dec, 7:00 am to 23 Dec, 5:00 pm</p>
+          <div className="mt-2.5 grid grid-cols-3 gap-1.5" aria-hidden>
+            {[
+              { label: 'Live map', icon: Navigation, on: true },
+              { label: 'Chat', icon: MessageCircle },
+              { label: 'Add expense', icon: Receipt },
+            ].map((a) => (
+              <span
+                key={a.label}
+                className={`flex flex-col items-center gap-1 rounded-xl py-2 text-[9.5px] font-semibold ${a.on ? 'bg-emerald-strong text-white dark:bg-emerald' : 'bg-canvas-3 text-ink-2'}`}
+              >
+                <a.icon className="size-3.5" />
+                {a.label}
+              </span>
+            ))}
+          </div>
+          <div className="mt-2.5 flex justify-between border-t border-hairline pt-2">
+            <div>
+              <p className="text-[9.5px] text-muted-2">Spent today</p>
+              <p className="font-display text-[15px] font-semibold text-ink tabular">₹4,340</p>
+            </div>
+            <div className="text-right">
+              <p className="text-[9.5px] text-muted-2">You owe</p>
+              <p className="text-[12px] font-semibold text-ink tabular">Meera ₹1,169</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <ol className="mt-3 px-5">
-        {STOPS.map((s, i) => (
-          <li key={s.place} className="relative flex gap-3 pb-3 last:pb-1">
-            {i < STOPS.length - 1 && <span className="absolute top-3 left-[4.5px] h-full w-px bg-hairline-strong" aria-hidden />}
-            <span
-              className={`relative mt-1 size-2.5 shrink-0 rounded-full ${s.done ? 'bg-coral' : s.next ? 'border-2 border-coral bg-card' : 'border border-hairline-strong bg-card'}`}
-              aria-hidden
-            />
-            <p className="flex min-w-0 flex-1 items-baseline justify-between gap-2 text-[12.5px]">
-              <span className={`font-medium ${s.next ? 'text-ink' : 'text-ink-2'}`}>{s.place}</span>
-              <span className="truncate text-[11px] text-muted-2">{s.note}</span>
-            </p>
-          </li>
-        ))}
-      </ol>
-      <div className="mx-4 mt-1 flex items-center justify-around rounded-full border border-hairline bg-card py-2 text-muted-2" aria-hidden>
-        <MapIcon className="size-4 text-coral" />
-        <Route className="size-4" />
+      <div className="mx-3 mt-2 rounded-[18px] border border-hairline bg-card px-3.5 py-2.5 shadow-edge">
+        <p className="text-[9.5px] font-semibold text-muted-2">Next</p>
+        <p className="text-[13px] font-semibold text-ink">Baga Beach sunset</p>
+        <p className="text-[10px] text-muted">4:30 pm · in 3 h 47 min</p>
+      </div>
+      <div className="mx-3 mt-2 flex items-center justify-around rounded-full border border-hairline bg-card py-2 text-muted-2" aria-hidden>
+        <Home className="size-4 text-emerald-text" />
+        <MapIcon className="size-4" />
         <Wallet className="size-4" />
-        <Users className="size-4" />
+        <User className="size-4" />
       </div>
     </div>
   )
@@ -147,13 +175,7 @@ export function StudioShelf() {
       <ul className="border-t border-hairline">
         {STUDIO_APPS.map((app) => (
           <li key={app.id} className="flex items-center gap-3 border-b border-hairline px-4 py-3">
-            {app.id === 'sms-space' ? (
-              <FramedIcon size="md">
-                <SmsSpaceIcon className="size-full !rounded-none" />
-              </FramedIcon>
-            ) : (
-              <FramedIcon icon={Route} tone={app.tone === 'clay' ? 'clay' : app.tone} />
-            )}
+            <AppIcon id={app.id} className="size-9" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[13px] font-semibold text-ink">{app.name}</p>
               <p className="truncate text-[11px] text-muted">{app.category}</p>

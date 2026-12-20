@@ -8,8 +8,8 @@ import { EASE } from '../lib/motion'
 
 const NAV = [
   { href: '#apps', label: 'Apps' },
-  { href: '#privacy-craft', label: 'Privacy Craft' },
-  { href: '#how-it-works', label: 'How It Works' },
+  { href: '#studio', label: 'Studio' },
+  { href: '#faq', label: 'FAQ' },
   { href: privacy.smsSpaceUrl, label: 'Privacy Policy' },
 ]
 

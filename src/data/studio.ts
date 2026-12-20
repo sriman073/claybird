@@ -7,7 +7,7 @@
  */
 import type { SheetId } from '../lib/sheets'
 
-export type AppStatus = 'live' | 'coming-soon' | 'in-progress' | 'planned'
+export type AppStatus = 'live' | 'web' | 'coming-soon' | 'in-progress' | 'planned'
 
 export interface StudioApp {
   id: string
@@ -18,8 +18,12 @@ export interface StudioApp {
   status: AppStatus
   /** Which bottom sheet tells this app's story, if any. */
   sheet: SheetId | null
-  /** Accent for framed icons and badges. Clay is kept for the studio and Wandrly. */
-  tone: 'indigo' | 'cobalt' | 'clay'
+  /** Accent for framed icons, badges and the app switcher: each app keeps its own brand colour. */
+  tone: 'indigo' | 'cobalt' | 'emerald'
+  /** Where the platform note reads, e.g. "Android". Shown after the status badge. */
+  platform: string
+  /** A web app people can open today, if any. */
+  webUrl: string | null
   playUrl: string | null
   releasesUrl: string | null
   privacyUrl: string | null
@@ -34,6 +38,11 @@ export const studio = {
   repoUrl: 'https://github.com/sriman073/claybird',
   releasesUrl: 'https://github.com/sriman073/claybird/releases',
   year: 2026,
+  /**
+   * The person behind the studio. The site speaks as a solo studio and never shows this while
+   * `showPublicly` is false; flip it to true (and add a portfolio link) to credit the founder.
+   */
+  founder: { name: 'Sriman NK', portfolioUrl: null as string | null, showPublicly: false },
 } as const
 
 export const privacy = {
@@ -51,6 +60,8 @@ export const STUDIO_APPS: StudioApp[] = [
     status: 'coming-soon',
     sheet: 'inbox',
     tone: 'cobalt',
+    platform: 'Android',
+    webUrl: null,
     playUrl: null,
     releasesUrl: studio.releasesUrl,
     privacyUrl: privacy.smsSpaceUrl,
@@ -58,11 +69,14 @@ export const STUDIO_APPS: StudioApp[] = [
   {
     id: 'wandrly',
     name: 'Wandrly',
-    category: 'Group Road Trip & Expense Splitter',
-    tagline: 'Plan road trips together, drive as a convoy and split the costs fairly.',
-    status: 'in-progress',
-    sheet: 'wandrly',
-    tone: 'clay',
+    category: 'Group Road Trip Planner & Expense Splitter',
+    // Its own line, from the app's README and sign-in screen: "Plan together. Wander easy."
+    tagline: 'Plan the days, split the costs and drive together. Plan together, wander easy.',
+    status: 'web',
+    sheet: 'wandrly-plan',
+    tone: 'emerald',
+    platform: 'Android app in progress',
+    webUrl: 'https://wandrly.vercel.app/',
     playUrl: null,
     releasesUrl: null,
     privacyUrl: null,
@@ -87,6 +101,8 @@ export function statusLabel(app: Pick<StudioApp, 'status'>): string {
   switch (app.status) {
     case 'live':
       return 'Live on Google Play'
+    case 'web':
+      return 'Live web app'
     case 'coming-soon':
       return 'Coming soon'
     case 'in-progress':
@@ -95,3 +111,7 @@ export function statusLabel(app: Pick<StudioApp, 'status'>): string {
       return 'Planned'
   }
 }
+
+/** The app ids the #apps switcher shows, in order. */
+export type AppId = 'sms-space' | 'wandrly'
+export const APP_IDS: AppId[] = ['sms-space', 'wandrly']

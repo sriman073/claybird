@@ -27,9 +27,9 @@ export function SmsSpaceIcon({ className = 'size-10' }: { className?: string }) 
   )
 }
 
-export function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Eyebrow({ children, className = '', accent }: { children: ReactNode; className?: string; accent?: 'emerald' }) {
   return (
-    <p className={`font-mono text-[11px] font-medium tracking-[0.14em] text-indigo-text uppercase ${className}`}>
+    <p className={`font-mono text-[11px] font-medium tracking-[0.14em] uppercase ${accent === 'emerald' ? 'text-emerald-text' : 'text-indigo-text'} ${className}`}>
       {children}
     </p>
   )
@@ -57,12 +57,16 @@ export function SectionHeading({
   )
 }
 
-export function Highlights({ items }: { items: ReactNode[] }) {
+export function Highlights({ items, accent }: { items: ReactNode[]; accent?: 'emerald' }) {
   return (
     <ul className="grid gap-3">
       {items.map((item, index) => (
         <li key={index} className="flex gap-3 text-[15px] leading-relaxed text-ink-2">
-          <span className="mt-1 grid size-[18px] shrink-0 place-items-center rounded-full bg-indigo-soft text-indigo-text">
+          <span
+            className={`mt-1 grid size-[18px] shrink-0 place-items-center rounded-full ${
+              accent === 'emerald' ? 'bg-emerald-soft text-emerald-text' : 'bg-indigo-soft text-indigo-text'
+            }`}
+          >
             <Check className="size-3" strokeWidth={3} aria-hidden />
           </span>
           <span>{item}</span>
@@ -72,10 +76,11 @@ export function Highlights({ items }: { items: ReactNode[] }) {
   )
 }
 
-type Tint = 'indigo' | 'cobalt' | 'success' | 'amber' | 'danger'
+type Tint = 'indigo' | 'cobalt' | 'emerald' | 'success' | 'amber' | 'danger'
 const VALUE_TINTS: Record<Tint, string> = {
   indigo: 'text-indigo-text',
   cobalt: 'text-cobalt-text',
+  emerald: 'text-emerald-text',
   success: 'text-success',
   amber: 'text-amber',
   danger: 'text-danger',
@@ -83,6 +88,7 @@ const VALUE_TINTS: Record<Tint, string> = {
 const TINTS: Record<Tint, string> = {
   indigo: 'bg-indigo-soft text-indigo-text',
   cobalt: 'bg-cobalt-soft text-cobalt-text',
+  emerald: 'bg-emerald-soft text-emerald-text',
   success: 'bg-success-soft text-success',
   amber: 'bg-amber-soft text-amber',
   danger: 'bg-danger-soft text-danger',
@@ -111,23 +117,25 @@ export function SheetOverview({
   title,
   body,
   highlights,
+  accent,
 }: {
   eyebrow: string
   title: string
   body: ReactNode
   highlights: ReactNode[]
+  accent?: 'emerald'
 }) {
   return (
     <div className="grid gap-6 md:grid-cols-2 md:gap-10">
       <div>
-        <Eyebrow>{eyebrow}</Eyebrow>
+        <Eyebrow accent={accent}>{eyebrow}</Eyebrow>
         <p className="mt-3 font-display text-2xl font-semibold tracking-tight text-balance text-ink md:text-[30px] md:leading-tight">
           {title}
         </p>
         <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-muted">{body}</div>
       </div>
       <div className="md:pt-7">
-        <Highlights items={highlights} />
+        <Highlights items={highlights} accent={accent} />
       </div>
     </div>
   )

@@ -68,6 +68,11 @@
   --coral: #e5603f;
   --clay-soft: #fdeee6;
   --clay-text: #a4441d;
+  /* Wandrly's own brand colour (Emerald #0A8A5C, from its theme.config.ts), used only for Wandrly. */
+  --emerald: #0a8a5c;
+  --emerald-strong: #06603f;
+  --emerald-text: #067049;
+  --emerald-soft: #e4f4ec;
   --shadow-card: 0 1px 1px rgba(10, 37, 64, 0.04), 0 8px 24px -12px rgba(10, 37, 64, 0.14);
   --shadow-float: 0 1px 1px rgba(10, 37, 64, 0.05), 0 18px 40px -18px rgba(10, 37, 64, 0.32);
   --edge-light: inset 0 0 0 0 transparent;
@@ -108,6 +113,10 @@
   --coral: #ff8a6b;
   --clay-soft: #36201a;
   --clay-text: #ffa585;
+  --emerald: #0a8a5c;
+  --emerald-strong: #0b9c68;
+  --emerald-text: #5fd6a2;
+  --emerald-soft: #0f2c22;
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 32px -16px rgba(0, 0, 0, 0.6);
   --shadow-float: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 22px 44px -18px rgba(0, 0, 0, 0.75);
   --edge-light: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
@@ -150,6 +159,10 @@
   --color-coral: var(--coral);
   --color-clay-soft: var(--clay-soft);
   --color-clay-text: var(--clay-text);
+  --color-emerald: var(--emerald);
+  --color-emerald-strong: var(--emerald-strong);
+  --color-emerald-text: var(--emerald-text);
+  --color-emerald-soft: var(--emerald-soft);
 
   --shadow-card: var(--shadow-card);
   --shadow-sheet: var(--shadow-sheet);
@@ -321,6 +334,22 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+/* Wandrly's stage: its own Emerald, soft at the corners. */
+.stage-emerald {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #0a8a5c 14%, transparent), transparent 62%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, #0e857a 10%, transparent), transparent 62%),
+    var(--canvas-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.dark .stage-emerald {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #0a8a5c 22%, transparent), transparent 62%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, #0e857a 12%, transparent), transparent 62%),
+    var(--canvas-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
 @layer components {
 /* Frosted glass surface: translucent card colour, a light blur, a specular top edge, layered lift. */
 .glass {
@@ -353,6 +382,11 @@ body {
   --wash-a: 240 138 93;
   --wash-b: 245 168 120;
   --wash-c: 227 160 60;
+}
+.lumen[data-tone='emerald'] {
+  --wash-a: 10 138 92;
+  --wash-b: 52 178 128;
+  --wash-c: 14 133 122;
 }
 .dark .lumen {
   --wash: 0.16;
