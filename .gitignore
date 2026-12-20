@@ -4,3 +4,13 @@ dist/
 .DS_Store
 .vite/
 tsconfig.tsbuildinfo
+
+# Local secrets and tooling
+.env
+.env.*
+.claude/settings.local.json
+
+# OS clutter
+Thumbs.db
+Desktop.ini
+._*
