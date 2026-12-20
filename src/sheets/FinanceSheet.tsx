@@ -51,19 +51,26 @@ export function SpendDonut({ size = 220, interactive = true }: { size?: number; 
           ))}
         </svg>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center" aria-live="polite">
-          <div>
-            <p className="text-[11px] font-medium tracking-wide text-muted-2 uppercase">{current ? current.name : 'December'}</p>
-            <p className="font-display text-2xl font-semibold tracking-tight text-ink tabular">
-              {formatInr(current ? current.amount : TOTAL)}
-            </p>
-            <p className="text-[11px] text-muted-2 tabular">
-              {current ? `${Math.round((current.amount / TOTAL) * 100)}% of spend` : 'Spent this month'}
-            </p>
-          </div>
+          {size >= 160 ? (
+            <div className="max-w-[60%]">
+              <p className="text-[11px] leading-tight font-medium tracking-wide text-muted-2 uppercase">{current ? current.name : 'December'}</p>
+              <p className="font-display text-2xl font-semibold tracking-tight text-ink tabular">
+                {formatInr(current ? current.amount : TOTAL)}
+              </p>
+              <p className="text-[11px] text-muted-2 tabular">
+                {current ? `${Math.round((current.amount / TOTAL) * 100)}% of spend` : 'Spent this month'}
+              </p>
+            </div>
+          ) : (
+            <div>
+              <p className="text-[9px] font-medium tracking-wide text-muted-2 uppercase">Spent</p>
+              <p className="font-display text-[15px] font-semibold tracking-tight text-ink tabular">{formatInr(TOTAL)}</p>
+            </div>
+          )}
         </div>
       </div>
       {interactive && (
-        <ul className="grid w-full grid-cols-2 gap-1.5 sm:grid-cols-3">
+        <ul className="grid w-full grid-cols-2 gap-1.5">
           {spendCategories.map((c) => (
             <li key={c.id}>
               <button
@@ -79,7 +86,7 @@ export function SpendDonut({ size = 220, interactive = true }: { size?: number; 
                 }`}
               >
                 <span className="size-2.5 shrink-0 rounded-full" style={{ background: c.color }} />
-                <span className="truncate">{c.name}</span>
+                <span>{c.name}</span>
               </button>
             </li>
           ))}

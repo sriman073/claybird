@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Maximize2 } from 'lucide-react'
+import { Car, Maximize2 } from 'lucide-react'
 import { SectionHeading } from './ui'
 import { SmsSpacePhone } from '../sheets/InboxSheet'
 import { SpendDonut } from '../sheets/FinanceSheet'
@@ -24,7 +24,7 @@ function BentoCard({ id, title, blurb, wash, className = '', onOpen, children }:
       className={`group relative flex flex-col overflow-hidden rounded-[24px] border border-hairline bg-card shadow-card transition-[border-color,transform] duration-200 hover:border-hairline-strong ${className}`}
     >
       <div
-        className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full opacity-60 blur-3xl transition-opacity duration-300 group-hover:opacity-90 dark:opacity-35 dark:group-hover:opacity-55"
+        className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full opacity-60 blur-3xl transition-opacity duration-300 group-hover:opacity-90 dark:opacity-20 dark:group-hover:opacity-35"
         style={{ background: wash }}
         aria-hidden
       />
@@ -51,8 +51,30 @@ function BentoCard({ id, title, blurb, wash, className = '', onOpen, children }:
           <Maximize2 className="size-4" aria-hidden />
         </button>
       </div>
-      <div className="relative z-10 mt-auto px-6 pb-6">{children}</div>
+      <div className="relative z-10 flex flex-1 flex-col px-6 pb-6">{children}</div>
     </article>
+  )
+}
+
+/** A tiny road-trip strip: three stops joined by a dashed road, with the convoy partway along. */
+function RouteStrip() {
+  const stops = ['Start', 'Lunch stop', 'Stay']
+  return (
+    <div aria-hidden className="relative pt-1">
+      <div className="absolute top-[13px] right-3 left-3 border-t-2 border-dashed border-hairline-strong" />
+      <div className="absolute top-[12px] left-3 h-[3px] w-[46%] rounded-full bg-indigo" />
+      <div className="relative flex justify-between">
+        {stops.map((stop, i) => (
+          <div key={stop} className="flex flex-col items-center gap-1.5">
+            <span className={`size-[11px] rounded-full border-2 ${i === 0 ? 'border-indigo bg-indigo' : 'border-hairline-strong bg-card'}`} />
+            <span className="font-mono text-[10px] text-muted-2">{stop}</span>
+          </div>
+        ))}
+      </div>
+      <span className="absolute top-[3px] left-[calc(46%-6px)] grid size-[22px] place-items-center rounded-full bg-coral text-white shadow-card">
+        <Car className="size-3" strokeWidth={2.5} />
+      </span>
+    </div>
   )
 }
 
@@ -76,7 +98,7 @@ export function Bento({ onOpen }: { onOpen: (id: SheetId) => void }) {
             className="md:col-span-7"
             onOpen={onOpen}
           >
-            <div className="rounded-2xl bg-canvas-2 px-3 pt-4 pb-2">
+            <div className="flex-1 rounded-2xl bg-canvas-2 px-3 pt-4 pb-2">
               <SmsSpacePhone compact />
             </div>
           </BentoCard>
@@ -88,7 +110,7 @@ export function Bento({ onOpen }: { onOpen: (id: SheetId) => void }) {
             className="md:col-span-5"
             onOpen={onOpen}
           >
-            <div className="rounded-2xl bg-canvas-2 p-4">
+            <div className="flex flex-1 items-center justify-center rounded-2xl bg-canvas-2 p-4">
               <SpendDonut size={176} />
             </div>
           </BentoCard>
@@ -100,7 +122,9 @@ export function Bento({ onOpen }: { onOpen: (id: SheetId) => void }) {
             className="md:col-span-4"
             onOpen={onOpen}
           >
-            <HeaderPlayground compact />
+            <div className="flex flex-1 flex-col justify-center rounded-2xl bg-canvas-2 p-4">
+              <HeaderPlayground compact />
+            </div>
           </BentoCard>
           <BentoCard
             id="privacy-proof"
@@ -110,7 +134,9 @@ export function Bento({ onOpen }: { onOpen: (id: SheetId) => void }) {
             className="md:col-span-4"
             onOpen={onOpen}
           >
-            <ManifestInspector compact />
+            <div className="flex flex-1 flex-col justify-center">
+              <ManifestInspector compact />
+            </div>
           </BentoCard>
           <BentoCard
             id="wandrly"
@@ -120,14 +146,17 @@ export function Bento({ onOpen }: { onOpen: (id: SheetId) => void }) {
             className="md:col-span-4"
             onOpen={onOpen}
           >
-            <div className="flex items-center justify-between rounded-2xl border border-hairline bg-canvas-2 p-4">
-              <div>
-                <p className="font-display text-lg font-semibold tracking-tight text-ink">{wandrly.name}</p>
-                <p className="mt-0.5 text-[13px] text-muted">{wandrly.tagline}</p>
+            <div className="flex flex-1 flex-col justify-center gap-4 rounded-2xl border border-hairline bg-canvas-2 p-4">
+              <RouteStrip />
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <p className="font-display text-lg font-semibold tracking-tight text-ink">{wandrly.name}</p>
+                  <p className="mt-0.5 text-[13px] text-muted">{wandrly.tagline}</p>
+                </div>
+                <span className="shrink-0 rounded-full bg-amber-soft px-2.5 py-1 text-[11px] font-semibold text-amber">
+                  {statusLabel(wandrly)}
+                </span>
               </div>
-              <span className="ml-3 shrink-0 rounded-full bg-amber-soft px-2.5 py-1 text-[11px] font-semibold text-amber">
-                {statusLabel(wandrly)}
-              </span>
             </div>
           </BentoCard>
         </div>

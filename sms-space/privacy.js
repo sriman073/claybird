@@ -14,8 +14,9 @@
     var sync = function () {
       var dark = isDark();
       themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-      themeBtn.querySelector('.icon-sun').hidden = !dark;
-      themeBtn.querySelector('.icon-moon').hidden = dark;
+      // SVG elements have no .hidden property, so set the attribute directly.
+      themeBtn.querySelector('.icon-sun').toggleAttribute('hidden', !dark);
+      themeBtn.querySelector('.icon-moon').toggleAttribute('hidden', dark);
     };
     themeBtn.hidden = false;
     sync();

@@ -33,7 +33,7 @@ export function ManifestInspector({ compact = false }: { compact?: boolean }) {
     <div className="overflow-hidden rounded-2xl border border-hairline bg-card font-mono text-[12px]">
       <div className="flex items-center justify-between border-b border-hairline bg-canvas-2 px-3 py-2 text-muted-2">
         <span>AndroidManifest.xml · merged</span>
-        <span className="hidden sm:inline">com.claybird.smsspace</span>
+        {!compact && <span className="hidden sm:inline">com.claybird.smsspace</span>}
       </div>
       <ul>
         {rows.map((row) => {

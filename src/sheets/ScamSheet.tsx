@@ -15,7 +15,7 @@ function Decoded({ sender }: { sender: SampleSender }) {
           <p className="font-mono text-[12px] text-muted-2">{sender.raw}</p>
           <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">
             {SCAM_TEXT}{' '}
-            <span className="rounded bg-danger-soft px-1 font-mono text-[12px] text-danger line-through decoration-1">{SCAM_LINK}</span>
+            <span className="rounded bg-danger-soft px-1 font-mono text-[12px] break-all text-danger line-through decoration-1">{SCAM_LINK}</span>
           </p>
         </div>
         <div className="rounded-2xl border border-danger/30 bg-danger-soft p-4">
@@ -138,7 +138,8 @@ export function ScamSheet() {
         title="Know who really sent a message before you trust it."
         body={
           <p>
-            Business SMS in India come from registered headers like VM-HDFCBK-T. The last letter says what kind of message
+            Business SMS in India come from registered headers like{' '}
+            <span className="font-mono text-[0.92em] whitespace-nowrap text-ink-2">VM-HDFCBK-T</span>. The last letter says what kind of message
             it is: P for promotional, S for service, T for transactional and G for government. SMS Space reads that
             header to file each message, and flags messages that don't add up.
           </p>

@@ -18,7 +18,7 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
   return (
     <section id="top" className="relative isolate overflow-hidden" aria-labelledby="hero-title">
       <div className="absolute inset-x-0 top-[44%] bottom-0 -z-10 md:inset-y-0 md:right-0 md:left-auto md:w-[62%]" aria-hidden>
-        <div className="ribbon [mask-image:linear-gradient(to_bottom,transparent,black_30%)] md:[mask-image:linear-gradient(to_right,transparent,black_22%)]">
+        <div className="ribbon [mask-image:linear-gradient(to_bottom,transparent,black_30%)] md:[mask-image:linear-gradient(to_right,transparent,black_38%)]">
           <div className="ribbon__band ribbon__band--a" />
           <div className="ribbon__band ribbon__band--b" />
           <div className="grain" />
@@ -43,9 +43,9 @@ export function Hero({ onExplore }: { onExplore: () => void }) {
           <motion.h1
             {...rise(0.06)}
             id="hero-title"
-            className="mt-6 font-display text-[42px] leading-[1.04] font-semibold tracking-[-0.03em] text-balance sm:text-[56px] lg:text-[72px]"
+            className="mt-6 font-display text-[40px] leading-[1.05] font-semibold tracking-[-0.03em] text-balance sm:text-[52px] lg:text-[64px]"
           >
-            <span className="text-ink">Calm, offline-first tools for your phone.</span>{' '}
+            <span className="text-ink">Calm, offline‑first tools for your phone.</span>{' '}
             <span className="text-muted-2">Starting with SMS Space, which never goes online.</span>
           </motion.h1>
           <motion.p {...rise(0.12)} className="mt-6 max-w-xl text-[17px] leading-relaxed text-pretty text-muted md:text-lg">
