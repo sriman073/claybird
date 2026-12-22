@@ -49,7 +49,7 @@
       <div class="doc-head">
         <p class="eyebrow">SMS Space · Legal</p>
         <h1 id="title">SMS Space Privacy Policy</h1>
-        <p class="meta">Effective date: 20 December 2026</p>
+        <p class="meta">Effective date: 20 December 2026 · Last updated: 22 December 2026</p>
         <p class="meta">App: SMS Space (Android package <code>com.claybird.smsspace</code>) · Publisher: Claybird</p>
         <span class="version">Notice Version 1.0</span>
       </div>
@@ -110,9 +110,12 @@
             <tbody>
               <tr><td>SMS messages (sender, text, time, SIM)</td><td>Send, receive, show and organise your texts. Sort them into Personal, OTP, Finance, Offers and Services. Show OTPs, bills, tickets and bank alerts clearly. Warn you about likely scam messages.</td><td>Required for the app to work</td></tr>
               <tr><td>Contacts (names and photos)</td><td>Show saved names and photos instead of phone numbers.</td><td>Optional</td></tr>
-              <tr><td>Payment notifications from a fixed list of UPI and banking apps</td><td>Add small payments to your expense ledger, such as UPI payments of ₹500 or less that banks may no longer send SMS for. Off by default; it only runs if you turn on Notification Access for SMS Space.</td><td>Optional, off by default</td></tr>
+              <tr><td>Payment notifications</td><td>Add small payments to your expense ledger, such as UPI payments of ₹500 or less that banks may no longer send SMS for. Notifications from a fixed list of known UPI, card and banking apps are read. From any other app, only a notification that reads as a completed payment receipt (a rupee amount and payment wording, with no offer or OTP) is used; everything else is dropped straight away without being saved. Chat, social, browser, email and SMS apps are never read this way, except that WhatsApp is read for its UPI payment receipts only. Off by default; it only runs if you turn on Notification Access for SMS Space.</td><td>Optional, off by default</td></tr>
               <tr><td>Bank alerts shown in the notifications of email apps (Gmail, Outlook, Yahoo, Proton Mail)</td><td>Add bank transactions that arrive by email instead of SMS. Only confirmed Indian bank alerts are used. This is a separate switch, also off by default, and needs Notification Access.</td><td>Optional, off by default</td></tr>
               <tr><td>Expense ledger (amounts, merchants, categories, notes, "Mark as paid" notes, self-transfer links, remembered merchant categories)</td><td>Show your monthly spending and income, built from bank SMS and, if you turn them on, payment and bank alert notifications.</td><td>Created by the app from the data above</td></tr>
+              <tr><td>Auto-Pay plans and recurring payments</td><td>Show plans and subscriptions found in mandate messages or repeating debits, or added by you, with the names, terms and reminders you choose.</td><td>Created by the app from the data above</td></tr>
+              <tr><td>Upcoming events found in your SMS (a show, a departure, a visit or a bill due date)</td><td>Show upcoming events in the Inbox and remind you before them, if you set a reminder. Only what the card and the reminder need is kept. Reminders run on your phone, with no calendar or exact-alarm permission.</td><td>Created by the app from your SMS</td></tr>
+              <tr><td>Muted senders</td><td>Stop notifications from senders you muted. Their messages still arrive in the app.</td><td>Only if you mute someone</td></tr>
               <tr><td>App settings and your consent record (date, time and notice version you agreed to)</td><td>Remember your choices and prove that you agreed to this notice.</td><td>Required</td></tr>
             </tbody>
           </table>
@@ -138,7 +141,7 @@
               <tr><td><code>VIBRATE</code></td><td>Notification and touch feedback.</td></tr>
               <tr><td><code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>FOREGROUND_SERVICE</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Added by Android's WorkManager library so sorting can run reliably in the background. Without the internet permission, the app still cannot go online.</td></tr>
               <tr><td><code>com.claybird.smsspace.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></td><td>Added by Android's core library. It is private to SMS Space and keeps the app's internal messages from reaching other apps.</td></tr>
-              <tr><td>Notification Access (optional, off by default)</td><td>Read payment alerts from a fixed list of UPI and banking apps and, if you turn on the separate switch, bank alerts in email app notifications, as described in <a href="#on-device">What the app processes</a>. You can turn it off at any time in the app or in Android Settings.</td></tr>
+              <tr><td>Notification Access (optional, off by default)</td><td>Read payment alerts and payment receipts and, if you turn on the separate switch, bank alerts in email app notifications, as described in <a href="#on-device">What the app processes</a>. You can turn it off at any time in the app or in Android Settings.</td></tr>
             </tbody>
           </table>
         </div>
@@ -150,12 +153,16 @@
         <ul>
           <li>The app's data is kept in a database encrypted with AES-256 (SQLCipher). The key is protected by the Android Keystore.</li>
           <li>"Hide sensitive details on lock screen" is on by default. OTP codes, amounts and balances are not shown on the lock screen. Turning this off needs your fingerprint or screen lock. Personal message notifications are always hidden on a secure lock screen.</li>
-          <li>Copied OTPs are marked as sensitive, so keyboards and clipboard previews hide them, and they are removed from the clipboard after 30 seconds if they are still there.</li>
+          <li>Copied OTPs are marked as sensitive, so keyboards and clipboard previews hide them. After 30 seconds SMS Space clears the code if Android still lets it read the clipboard. Android often does not allow this for apps in the background, and Android 13 and later clears the clipboard by itself.</li>
           <li>Screenshots are blocked on the App Lock screen, the Hidden Vault and threads with an active OTP. You can block them everywhere in Settings.</li>
+          <li>On Android 14 and later, apps that read the screen (accessibility services that are not accessibility tools) cannot read SMS Space. TalkBack and other accessibility tools still can. On Android 15 and later, SMS Space shows as black in screen sharing and screen recordings.</li>
+          <li>With "Hide sensitive details on lock screen" on, replying from a notification needs your phone to be unlocked.</li>
+          <li>The Hidden Vault keeps conversations private inside SMS Space. They stay in your phone's normal message store, so another SMS app on the same phone can still show them.</li>
           <li>Android cloud backup and device-to-device transfer are turned off for the app's data.</li>
         </ul>
         <h2 id="backups"><span class="num">08</span>Backups you make yourself</h2>
-        <p>You can export a backup file (<code>.smsbak</code>) to a place you choose with Android's file picker. It contains your organised messages, sender rules, a few app settings and your expense ledger (with categories, notes, self-transfer links and remembered merchant categories). The file is encrypted on your phone with AES-256-GCM, using a key made from a passphrase you choose (PBKDF2-HMAC-SHA256, 600,000 rounds, with a new random salt and IV for each file). Without your passphrase the file cannot be read, including by Claybird. If you save the file to a cloud folder, that service stores the encrypted file under its own terms. Restoring a backup checks the file before anything is written.</p>
+        <p>You can export a backup file (<code>.smsbak</code>) to a place you choose with Android's file picker. It contains your organised messages (Hidden Vault conversations included), sender rules, muted senders, a few app settings, your Auto-Pay plans and your expense ledger (with categories, notes, self-transfer links and remembered merchant categories). The file is encrypted on your phone with AES-256-GCM, using a key made from a passphrase you choose (PBKDF2-HMAC-SHA256, 600,000 rounds, with a new random salt and IV for each file). Without your passphrase the file cannot be read, including by Claybird, and a lost passphrase cannot be recovered. If you save the file to a cloud folder, that service stores the encrypted file under its own terms. Restoring a backup checks the file before anything is written.</p>
+        <p>Because a backup holds every message, SMS Space asks for your fingerprint or screen lock before exporting or restoring one, if your phone has a screen lock. A restored file can never weaken your App Lock or screenshot settings.</p>
         <h2 id="your-choice"><span class="num">09</span>What leaves the app, only when you choose</h2>
         <p>Nothing leaves SMS Space on its own. These are the only ways data can leave the app, and each one happens only when you do it:</p>
         <ul>
@@ -168,7 +175,7 @@
         <h2 id="retention"><span class="num">10</span>How long data is kept, and how to delete it</h2>
         <ul>
           <li>Data stays on your phone until you delete it, use the erase options below, or uninstall the app. Uninstalling removes all of the app's data.</li>
-          <li><strong>Delete All Local Data</strong> (Settings) erases everything SMS Space stores: the message index, sender rules, Hidden Vault settings, the expense ledger, remembered merchant categories, "Mark as paid" notes, preferences and your consent record.</li>
+          <li><strong>Delete All Local Data</strong> (Settings) erases everything SMS Space stores: the message index, sender rules, muted senders, Hidden Vault settings, the expense ledger, Auto-Pay plans, remembered merchant categories, "Mark as paid" notes, upcoming events, preferences and your consent record. It also cancels any reminders still to come and clears notifications already showing.</li>
           <li>Your SMS messages in your phone's system message store are part of Android, not SMS Space, so they are not deleted by these options. You can delete them in any SMS app.</li>
           <li>Backup files and exported PDF, Excel or CSV files stay wherever you saved them until you delete them. Erasing the app's data does not reach them.</li>
         </ul>

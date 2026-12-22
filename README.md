@@ -25,7 +25,7 @@
 
 | | |
 | :--- | :--- |
-| **Smart Inbox and OTPs** | Sorts SMS into Personal, OTP, Finance, Offers and Services (Bills, Govt, Bookings, Account and more). OTPs copy in one tap and clear from the clipboard. |
+| **Smart Inbox and OTPs** | Sorts SMS into Personal, OTP, Finance, Offers and Services (Bills, Govt, Bookings, Account and more). OTPs copy in one tap and are marked sensitive, so keyboards and clipboard previews hide them. |
 | **Offline finance** | Bank SMS become a monthly ledger with categories. Export a visual PDF, a 3-sheet Excel workbook or CSV. |
 | **TRAI DLT decoder and Scam Guard** | Reads sender headers and warns about spoofed links, `.apk` downloads and personal numbers posing as brands. |
 | **Hidden Vault and App Lock** | Private threads behind your fingerprint or screen lock. |

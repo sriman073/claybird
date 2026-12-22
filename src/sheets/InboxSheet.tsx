@@ -32,8 +32,8 @@ export function SmsSpacePhone({ compact = false }: { compact?: boolean }) {
     const ok = await copyText(code)
     toast(
       ok
-        ? `Copied ${code}. SMS Space clears it from the clipboard after 30 seconds. Never share an OTP, not even with bank staff.`
-        : `Couldn't reach the clipboard here, so the code is ${code}. In the app it copies in one tap and clears after 30 seconds.`,
+        ? `Copied ${code}. SMS Space marks it sensitive so keyboards and previews hide it. Never share an OTP, not even with bank staff.`
+        : `Couldn't reach the clipboard here, so the code is ${code}. In the app it copies in one tap, marked sensitive.`,
       ok ? 'success' : 'info',
     )
   }
@@ -136,7 +136,7 @@ export function InboxSheet() {
         }
         highlights={[
           'OTPs show up front with a one-tap Copy button.',
-          'Copied codes are marked sensitive and cleared from the clipboard after 30 seconds.',
+          'Copied codes are marked sensitive, so keyboards and clipboard previews hide them.',
           'Codes, amounts and balances stay hidden on the lock screen by default.',
           'Offers stay silent, so only messages that matter make a sound.',
         ]}
@@ -148,7 +148,7 @@ export function InboxSheet() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <StatCard value="5" label="Categories, sorted on the phone" />
-          <StatCard value="30 s" label="Until a copied OTP leaves the clipboard" tint="cobalt" />
+          <StatCard value="6" label="Notification types you can turn off one by one" tint="cobalt" />
           <StatCard value="0" label="Network calls to sort a message" tint="success" />
           <StatCard value="5" label="App languages: English, Hindi, Telugu, Tamil, Urdu" tint="amber" />
         </div>
