@@ -5,7 +5,7 @@ const ITEMS = [
   { icon: Radio, label: 'TRAI DLT headers' },
   { icon: Smartphone, label: 'Android 16 ready' },
   { icon: FileSpreadsheet, label: 'PDF · XLSX · CSV' },
-  { icon: Languages, label: '5 Indian languages' },
+  { icon: Languages, label: '5 app languages' },
   { icon: ShieldOff, label: 'No ads or trackers' },
 ]
 
